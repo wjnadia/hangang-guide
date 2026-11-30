@@ -176,6 +176,7 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 export OMP_PROC_BIND=spread
 export OMP_PLACES=threads
+export FI_MR_CACHE_MONITOR=kdreg2
 
 srun $OPTS -n $NPROCS --cpu-bind=cores $LAMMPS_DIR/bin/lmp -sf gpu -pk gpu 4 omp $SLURM_CPUS_PER_TASK -var x 4 -var y 4 -var z 4 -in ./in.rhodo.scaled
 ```
