@@ -12,6 +12,13 @@ cd lammps   # 다운 받은 소스 경로로 이동
 git checkout stable_30Sep2026
 ```
 
+디버깅 노드(`gdebug01` 또는 `gdebug02`)에 접속해 이어서 진행합니다.
+
+```bash
+ssh gdebug01
+cd <LAMMPS 소스 경로>
+```
+
 **2. 모듈 설정 (NVIDIA 컴파일러 + CUDA 12.8)**
 
 ```bash
@@ -82,7 +89,7 @@ cmake ../cmake \
 **5. 빌드 및 설치**
 
 ```bash
-make -j $(nproc)
+make -j 8      # 디버깅 노드의 코어 수 제한
 make install
 ```
 {% endtab %}
@@ -94,6 +101,13 @@ make install
 git clone https://github.com/lammps/lammps.git
 cd lammps   # 다운 받은 소스 경로로 이동
 git checkout stable_30Sep2026
+```
+
+디버깅 노드(`cdebug01` \~ `cdebug04`)에 접속해 이어서 진행합니다.
+
+```bash
+ssh cdebug01
+cd <LAMMPS 소스 경로>
 ```
 
 **2. 모듈 설정 (GNU 컴파일러)**
@@ -141,7 +155,7 @@ cmake ../cmake \
 **5. 빌드 및 설치**
 
 ```bash
-make -j $(nproc)
+make -j 8      # 디버깅 노드의 코어 수 제한
 make install
 ```
 {% endtab %}
