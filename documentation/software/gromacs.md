@@ -33,7 +33,6 @@ configure 파일: `configure_cray_base`
 # Using modules:
 # PrgEnv-cray/8.6.0  craype-x86-turin  cray-fftw
 module purge
-export LOADEDMODULES=""
 module load PrgEnv-cray/8.6.0
 module load craype-x86-turin
 module load cray-fftw
@@ -85,7 +84,6 @@ configure 파일: `configure_gnu_grace_base`
 #!/bin/bash
 # GNU on NVIDIA Grace (Neoverse V2) - CPU only, BASE
 module purge
-export LOADEDMODULES=""
 module load PrgEnv-gnu/8.6.0
 module load craype-arm-grace
 module load cray-mpich/9.0.1
@@ -237,7 +235,6 @@ ulimit -s unlimited
 BUILD=${BUILD:-cray_base}
 
 module purge
-export LOADEDMODULES=""
 module load PrgEnv-cray/8.6.0
 module load craype-x86-turin
 module load cray-fftw
