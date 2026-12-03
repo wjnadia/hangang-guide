@@ -385,21 +385,79 @@ export NCCL_NET="AWS Libfabric"
 
 또한 단일 노드 작업에서는 이 설정을 사용하지 않습니다.
 
-### 4. 통신량이 많은 작업의 노드 배치
+### 4. NCCL 통신 성능 최적화
 
-한강은 Slingshot의 Non-blocking Dragonfly Topology로 구성되어 있으며, GPU 계산노드는 대부분 104노드 단위의 네트워크 그룹으로 구분됩니다.
+한강의 Slingshot 네트워크에서는 NCCL과 aws-ofi-nccl 플러그인을 이용하여 다중 노드 GPU 통신을 수행할 수 있습니다. 대규모 GPU 학습에서는 CXI 통신 프로토콜과 메시지 처리 방식에 따라 성능 차이가 발생할 수 있습니다. 한강의 다중노드 MoE 학습 실험에서는 Eager 통신을 비활성화하고 대체 Rendezvous 프로토콜을 사용했을 때 학습 성능이 개선되는 것을 확인하였습니다.
 
-Dragonfly Topology는 그룹 내 통신과 그룹 간 통신에 서로 다른 링크 구조를 사용하도록 설계되어 있습니다. 이러한 네트워크 구성 특성으로 인해 **한강에서 측정한 그룹 간 통신 대역폭은 그룹 내 통신보다 약 15\~20% 낮게 나타났으며**, MoE 학습 등 노드 간 통신량이 많은 AI 작업의 성능에 영향을 줄 수 있습니다.
+#### 1) 통신 환경 설정
 
-104노드 이하 작업에서는 다음 Slurm 옵션으로 동일 네트워크 그룹 내 배치를 우선 요청할 수 있습니다.
+호환되는 NCCL 및 aws-ofi-nccl 환경에서 다음 설정을 적용할 수 있습니다.
 
 ```
+# NCCL 네트워크 설정
+export NCCL_NET="AWS Libfabric"
+export FI_PROVIDER=cxi
+export NCCL_IB_DISABLE=1
+export NCCL_PROTO=^LL128
+export NCCL_NET_GDR_LEVEL=PHB
+export NCCL_CROSS_NIC=1
+
+# CXI 통신 설정
+export FI_CXI_RX_MATCH_MODE=software
+export FI_CXI_DEFAULT_TX_SIZE=32768
+export FI_CXI_DEFAULT_CQ_SIZE=131072
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=userfaultfd
+
+# Rendezvous 통신 최적화
+export FI_CXI_RDZV_THRESHOLD=0
+export FI_CXI_RDZV_GET_MIN=0
+export FI_CXI_RDZV_EAGER_SIZE=0
+export FI_CXI_RDZV_PROTO=alt_read
+```
+
+주요 성능 최적화 설정은 다음과 같습니다.
+
+| 환경변수                         | 설명                                  |
+| ---------------------------- | ----------------------------------- |
+| `FI_CXI_RDZV_THRESHOLD=0`    | Eager 통신 비활성화                       |
+| `FI_CXI_RDZV_GET_MIN=0`      | Rendezvous GET 최소 크기 조정             |
+| `FI_CXI_RDZV_EAGER_SIZE=0`   | Rendezvous 시작 시 전송하는 Eager 데이터 비활성화 |
+| `FI_CXI_RDZV_PROTO=alt_read` | 대체 Rendezvous 프로토콜 사용               |
+| `NCCL_PROTO=^LL128`          | LL128 프로토콜 비활성화                     |
+
+Slurm에서 실행할 때는 기존 `srun` 명령에 다음 옵션을 추가합니다.
+
+```
+--network=disable_rdzv_get
+```
+
+이 설정은 한강의 Slingshot 환경에서 확인된 NCCL 통신 최적화 조합으로, 특히 MoE와 같이 GPU 간 통신량이 많은 작업에서 효과를 기대할 수 있습니다.
+
+**주의사항**
+
+* 위 조합은 한강의 16노드 MoE 학습 환경에서 성능 개선을 확인한 설정입니다. 다른 모델 및 더 큰 규모의 작업에서는 효과와 안정성을 확인해야 합니다.
+* `NCCL_PROTO=^LL128`은 검증 환경에서 관찰된 LL128 통신 정확성 문제를 방지하기 위한 설정입니다.
+* MPI와 NCCL을 함께 사용하는 작업에서는 CXI 환경변수가 양쪽 통신에 영향을 줄 수 있으므로 주의해야 합니다.
+* 단일 노드 작업에서는 외부 OFI 네트워크 플러그인을 강제로 선택할 필요가 없습니다.
+
+### 5. 통신량이 많은 작업의 노드 배치
+
+한강은 Slingshot의 Dragonfly 네트워크 토폴로지로 구성되어 있으며, GPU 계산노드는 대부분 104노드 단위의 네트워크 그룹으로 구분됩니다.
+
+Dragonfly 토폴로지는 그룹 내 통신과 그룹 간 통신에 서로 다른 링크 구조를 사용합니다. 이에 따라 네트워크 그룹을 넘어서는 통신에서는 대역폭 및 지연시간에 차이가 발생할 수 있으며, 실제 성능 영향은 통신 방식과 메시지 크기에 따라 달라집니다.
+
+MoE 학습 등 노드 간 통신량이 많은 작업에서는 네트워크 그룹 배치가 성능에 영향을 줄 수 있습니다.
+
+104노드 이하 작업에서는 다음 Slurm 옵션을 이용하여 동일 네트워크 그룹 내 배치를 우선 요청할 수 있습니다.
+
+```bash
 #SBATCH --switches=1@02:00:00
 ```
 
 위 옵션은 최대 2시간 동안 동일 그룹 내 노드 배치를 기다리며, 지정한 시간이 지나면 여러 그룹에 분산 배치될 수 있습니다.
 
-작업 대기 시간이 증가할 수 있으므로 통신량이 많은 작업에 선택적으로 사용하는 것을 권장합니다.
+다만 통신 환경 설정에 따라 그룹 간 성능 차이가 감소할 수 있으며, 해당 옵션을 사용하면 작업 대기 시간이 증가할 수 있습니다. 따라서 작업 특성에 따라 선택적으로 사용하는 것을 권장합니다.
 
 ## 라. 주요 환경 설정 및 문제 해결
 
