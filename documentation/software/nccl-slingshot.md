@@ -404,7 +404,7 @@ export NCCL_CROSS_NIC=1
 
 # CXI 통신 설정
 export FI_CXI_RX_MATCH_MODE=software
-export FI_CXI_DEFAULT_TX_SIZE=32768
+export FI_CXI_DEFAULT_TX_SIZE=16384
 export FI_CXI_DEFAULT_CQ_SIZE=131072
 export FI_CXI_DISABLE_HOST_REGISTER=1
 export FI_MR_CACHE_MONITOR=userfaultfd
@@ -416,6 +416,10 @@ export FI_CXI_RDZV_EAGER_SIZE=0
 export FI_CXI_RDZV_PROTO=alt_read
 ```
 
+{% hint style="info" %}
+PyTorch DataLoader에서 `num_workers`를 1 이상으로 사용하는 학습은, `FI_MR_CACHE_MONITOR=userfaultfd` 사용 시 작업 종료 단계가 수 분간 지연될 수 있습니다. kdreg2를 지원하는 libfabric 환경에서는 `FI_MR_CACHE_MONITOR=kdreg2` 사용을 권장합니다.
+{% endhint %}
+
 주요 성능 최적화 설정은 다음과 같습니다.
 
 | 환경변수                         | 설명                                  |
@@ -426,7 +430,7 @@ export FI_CXI_RDZV_PROTO=alt_read
 | `FI_CXI_RDZV_PROTO=alt_read` | 대체 Rendezvous 프로토콜 사용               |
 | `NCCL_PROTO=^LL128`          | LL128 프로토콜 비활성화                     |
 
-Slurm에서 실행할 때는 기존 `srun` 명령에 다음 옵션을 추가합니다.
+Slurm에서 실행할 때는 `FI_CXI_RDZV_PROTO=alt_read`를 적용하기 위해, 기존 `srun` 명령에 다음 옵션을 추가합니다.
 
 ```
 --network=disable_rdzv_get
