@@ -54,9 +54,10 @@ module load gaussian/g16.c02
 
 export OMP_NUM_THREADS=256
 export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 
 export GAUSS_PDEF=$SLURM_CPUS_PER_TASK
-export GAUSS_MDEF="32GB"
+export GAUSS_MDEF="메모리 설정값"
 export GAUSS_SCRDIR="/scratch/${USER}/작업 디렉토리/"
 
 mkdir -p $GAUSS_SCRDIR
@@ -92,12 +93,13 @@ module load gaussian/g16.c02
 
 export OMP_NUM_THREADS=256
 export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 
 nodes=$(scontrol show hostnames $SLURM_JOB_NODELIST \
         | sed 's/$/-hsn0/' | xargs -n1 getent hosts | awk '{print $1}' | paste -sd,)
 
 export GAUSS_CDEF="0-$((SLURM_CPUS_PER_TASK-1))"
-export GAUSS_MDEF="32GB"
+export GAUSS_MDEF="메모리 설정값"
 export GAUSS_WDEF=${nodes}
 export GAUSS_SCRDIR="/scratch/${USER}/작업디렉토리"
 export GAUSS_LFLAGS='-opt "Tsnet.Node.lindarsharg: ssh"'
