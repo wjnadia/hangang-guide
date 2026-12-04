@@ -18,7 +18,7 @@ ROMS(Regional Ocean Modeling System)는 해양 및 연안 환경을 시뮬레이
 
 #### 1) 소스 다운로드
 
-myroms.org의 svn 저장소에서 r1054를 받습니다. 다운로드 권한을 받으려면 myroms.org 포럼에 문의해야 할 수 있습니다. 소스다운로드 및 컴파일은 디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다.
+myroms.org의 svn 저장소에서 r1054를 받습니다. 다운로드 권한을 받으려면 myroms.org 포럼에 문의해야 할 수 있습니다. 소스다운로드 및 컴파일은 디버깅 노드(cdebug01\~cdebug04)에 접속해서 진행합니다.
 
 ```bash
 $ ssh cdebug01

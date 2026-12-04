@@ -18,7 +18,7 @@ VASP(Vienna Ab initio Simulation Package)는 평면파 기반 제일원리(DFT) 
 
 #### 1) 소스 다운로드
 
-디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다.
+디버깅 노드(cdebug01\~cdebug04)에 접속해서 진행합니다.
 
 VASP 포털에서 라이선스에 해당하는 VASP 6.5.0 이후 버전 소스를 받아 압축을 해제합니다.
 
@@ -346,7 +346,7 @@ $ sbatch vasp_cpu.sh
 
 #### 1) 소스 다운로드
 
-디버깅 노드(gdebug01 \~ gdebug02)에 접속해서 진행합니다.
+디버깅 노드(gdebug01 또는 gdebug02)에 접속해서 진행합니다.
 
 CPU 파티션과 동일하게 VASP 6.5.0 이후 버전 소스를 받아 압축을 해제합니다.
 

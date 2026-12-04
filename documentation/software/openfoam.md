@@ -18,7 +18,7 @@ OpenFOAM은 오픈소스 CFD(전산유체역학) 소프트웨어입니다. 이 �
 
 #### 1) 소스 다운로드
 
-디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다. OpenCFD에서 배포하는 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>` 소스 파일을 다운로드한 후, **같은 디렉터리 아래에** 두 디렉터리가 함께 존재하도록 압축을 해제합니다. (`<YYMM>`은 2자리 연도 + 2자리 월, 예: `v2512`)
+디버깅 노드(cdebug01\~cdebug04)에 접속해서 진행합니다. OpenCFD에서 배포하는 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>` 소스 파일을 다운로드한 후, **같은 디렉터리 아래에** 두 디렉터리가 함께 존재하도록 압축을 해제합니다. (`<YYMM>`은 2자리 연도 + 2자리 월, 예: `v2512`)
 
 ```bash
 $ ssh cdebug01
@@ -185,7 +185,7 @@ $ sbatch openfoam_cpu.sh
 
 #### 1) 소스 다운로드
 
-디버깅 노드(gdebug01 \~ gdebug02)에 접속해서 진행합니다.
+디버깅 노드(gdebug01 또는 gdebug02)에 접속해서 진행합니다.
 
 CPU 파티션과 동일하게 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>`을 같은 디렉터리 아래에 압축 해제합니다.
 
