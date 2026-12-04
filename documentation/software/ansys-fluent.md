@@ -72,13 +72,13 @@ $module load fluent/2026
 #SBATCH --cpus-per-task=1
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --export=ALL
 #SBATCH --comment="field=mae;appl=ansys"
 
 module purge
 module load fluent/2026_R1
 
 export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 
 cd "${SLURM_SUBMIT_DIR}" || exit 1
 
@@ -111,11 +111,13 @@ fluent 3ddp -t${TOTAL_CPUS} \
 #SBATCH --cpus-per-task=1
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --export=ALL
 #SBATCH --comment="field=mae;appl=ansys"
 
 module purge
 module load fluent/2026_R1
+
+export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 
 cd "${SLURM_SUBMIT_DIR}" || exit 1
 
