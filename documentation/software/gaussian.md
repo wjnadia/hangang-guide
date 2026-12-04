@@ -2,7 +2,7 @@
 hidden: true
 ---
 
-# Gaussian g16 사용자 지침서
+# Gaussian
 
 본 문서는 한강 시스템에서 가우시안 소프트웨어 사용을 위한 기초적인 정보를 제공하고 있습니다. 따라서, 가우시안 소프트웨어 사용법 및 한강/리눅스 사용법 등은 포함되어 있지 않습니다. 한강/리눅스 사용법에 대한 정보는 KISTI 홈페이지(https://www.ksc.re.kr)의 자료실 내에 누리온 사용자 지침서 등을 참고 바랍니다.
 
@@ -47,23 +47,27 @@ $module load gaussian/g16.c02
 #SBATCH --cpus-per-task=256
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --export=ALL
 #SBATCH --comment="field=che;appl=gaussian"
 
 module purge
-module load gaussian
+module load gaussian/g16.c02
 
 export OMP_NUM_THREADS=256
+export FI_CXI_RX_MATCH_MODE=hybrid
 
 export GAUSS_PDEF=$SLURM_CPUS_PER_TASK
 export GAUSS_MDEF="32GB"
-export GAUSS_SCRDIR="/scratch/${USER}/JOBSUBMIT-gaussian/"
+export GAUSS_SCRDIR="/scratch/${USER}/작업 디렉토리/"
 
+mkdir -p $GAUSS_SCRDIR
 echo "GAUSS_PDEF=$SLURM_CPUS_PER_TASK"
 
-g16 < match_taxol.com > ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.log
+g16 < 인풋 파일명 > ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.log
 
-exit 0
+RC=$?
+echo "g16 exit code: $RC"
+
+exit $RC
 ```
 
 ***
@@ -81,27 +85,30 @@ exit 0
 #SBATCH --cpus-per-task=256
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --export=ALL
-#SBATCH --comment="field=chem;appl=gaussian"
+#SBATCH --comment="field=che;appl=gaussian"
 
 module purge
-module load gaussian
+module load gaussian/g16.c02
 
 export OMP_NUM_THREADS=256
+export FI_CXI_RX_MATCH_MODE=hybrid
 
-nodes=$(scontrol show hostnames $SLURM_JOB_NODELIST | sed 's/$/-hsn0/' | paste -sd,)
+nodes=$(scontrol show hostnames $SLURM_JOB_NODELIST \
+        | sed 's/$/-hsn0/' | xargs -n1 getent hosts | awk '{print $1}' | paste -sd,)
 
-export GAUSS_PDEF=$SLURM_CPUS_PER_TASK
+export GAUSS_CDEF="0-$((SLURM_CPUS_PER_TASK-1))"
 export GAUSS_MDEF="32GB"
 export GAUSS_WDEF=${nodes}
-export GAUSS_SCRDIR="/scratch/${USER}/JOBSUBMIT-gaussian/node2"
-export GAUSS_LFLAGS='-opt "Tsnet.Node.lindarsh: ssh"'
+export GAUSS_SCRDIR="/scratch/${USER}/작업디렉토리"
+export GAUSS_LFLAGS='-opt "Tsnet.Node.lindarsharg: ssh"'
+mkdir -p $GAUSS_SCRDIR
 
-echo "GAUSS_PDEF=$SLURM_CPUS_PER_TASK"
+g16 < 인풋파일명 > ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.log
 
-g16 < match_taxol.com > ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.log
+RC=$?
+echo "g16 exit code: $RC"
 
-exit 0
+exit $RC
 ```
 
 * 한강 시스템에서는 로그인 노드에서 Slurm이라는 스케쥴러를 사용하여 작업을 제출해야 합니다.
@@ -115,6 +122,8 @@ exit 0
   * 이 때 GAUSS\_PDEF 또는 %NProcShared의 옵션의 값이 hangang 계산노드 256코어가 장착되어져 있기 때문에 계산노드에 맞게 기입하여야 안정적인 계산 성능이 발휘됩니다.
 * 작업 제출은 스크래치 디렉토리에서만 가능합니다.
 * linda 작업시 --exclusive 옵션을 사용해야 합니다.
+* linda 작업시 변수 nodes의 부분을 변경하지 마세요.&#x20;
+* linda 작업시 GAUSS\_CDEF를 권장합니다.
 * 사용자별 스크래치 디렉토리는 /scratch/${USER}입니다.
 * 가우시안 입력 파일을 PC에서 작성 후 FTP로 전송한다면, 반드시 ascii mode로 전송해야만 합니다.
 * 기타 Slurm에 관련된 명령어 및 사용법은 한강 사용자 지침서를 참고 바랍니다.

@@ -10,7 +10,7 @@
   * [DTN(데이터전송노드)](system/dtn.md)
   * [사용자 지원](system/user-support.md)
 * [소프트웨어](software/README.md)
-  * [Gaussian g16 사용자 지침서](software/gaussian-g16.md)
+  * [Gaussian](software/gaussian.md)
   * [ANSYS FLUENT 사용자 지침서](software/ansys-fluent.md)
   * [Abaqus 사용자 지침서](software/abaqus.md)
   * [Q CHEM v5.2 사용자 지침서](software/q-chem-v5.2.md)
