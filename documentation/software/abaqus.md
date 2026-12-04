@@ -67,12 +67,12 @@ module purge
 module load craype-x86-turin
 module load abaqus
 
+export FI_MR_CACHE_MONITOR=kdreg2
 export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=4
 export OMP_PROC_BIND=TRUE
 
-input_file="인풋 파일명
-"
+input_file="인풋 파일명"
 TOTAL_CORES=$(($SLURM_NTASKS_PER_NODE * $SLURM_CPUS_PER_TASK))
 
 echo "SLURM_NTASKS : $SLURM_NTASKS"
@@ -107,6 +107,7 @@ cd /scratch/${USER}/작업 디렉토리
 SCRATCH_DIR="/scratch/${USER}/작업 디렉토리"
 mkdir -p $SCRATCH_DIR
 
+export FI_MR_CACHE_MONITOR=kdreg2
 export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=8
 export OMP_PROC_BIND=TRUE
@@ -115,6 +116,7 @@ input_file="인풋 파일"
 
 TOTAL_CPUS=$((SLURM_NTASKS_PER_NODE * SLURM_CPUS_PER_TASK * SLURM_NNODES))
 CPUS_PER_NODE=$((SLURM_NTASKS_PER_NODE * SLURM_CPUS_PER_TASK))
+
 cat << EOF > abaqus_v6.env
 abaquslm_license_file = "2501@vaccine02.ext"
 mp_mode = MPI
