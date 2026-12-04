@@ -115,6 +115,9 @@ module load xpmem libfabric craype-x86-turin
 module load PrgEnv-gnu
 source /path/to/OpenFOAM-v<YYMM>/etc/bashrc WM_MPLIB=CRAY-MPICH WM_COMPILE_OPTION=OptZnver5
 
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+
 cd ${SLURM_SUBMIT_DIR}
 
 # 2. 도메인 분할 (분할 수 = 전체 MPI rank 수)
@@ -264,6 +267,10 @@ module purge
 module load xpmem libfabric craype-arm-grace
 module load PrgEnv-gnu
 source /path/to/OpenFOAM-v<YYMM>/etc/bashrc WM_MPLIB=CRAY-MPICH WM_COMPILE_OPTION=OptGrace
+
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
 
 cd ${SLURM_SUBMIT_DIR}
 
