@@ -2,7 +2,7 @@
 hidden: true
 ---
 
-# Abaqus 사용자 지침서
+# Abaqus
 
 본 문서는 누리온 시스템에서 ABAQUS 소프트웨어 사용을 위한 기초적인 정보를 제공하고 있습니다. 따라서, ABAQUS 소프트웨어 사용법 및 한강/리눅스 사용법은 포함되어 있지 않습니다. 한강/리눅스 사용법에 대한 정보는 KISTI 홈페이지 (https://www.ksc.re.kr)의 기술지원 > 지침서 내 한강 사용자 지침서 등을 참고 바랍니다.
 
@@ -63,19 +63,16 @@ hidden: true
 #SBATCH --time=04:00:00
 #SBATCH --comment="field=mae;appl=abaqus"
 
-ulimit -s unlimited
-ulimit -v unlimited
-ulimit -d unlimited
-
 module purge
 module load craype-x86-turin
 module load abaqus
 
+export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=4
 export OMP_PROC_BIND=TRUE
 
-input_file="s8.inp"
-#TOTAL_CORES=$(($SLURM_NTASKS * $SLURM_CPUS_PER_TASK))
+input_file="인풋 파일명
+"
 TOTAL_CORES=$(($SLURM_NTASKS_PER_NODE * $SLURM_CPUS_PER_TASK))
 
 echo "SLURM_NTASKS : $SLURM_NTASKS"
@@ -106,16 +103,16 @@ module purge
 module load craype-x86-turin
 module load abaqus
 
-cd /scratch/optpar18/JOBSUBMIT-abaqus
-SCRATCH_DIR="/scratch/optpar18/JOBSUBMIT-abaqus/abq-scratch_$SLURM_JOB_ID"
+cd /scratch/${USER}/작업 디렉토리
+SCRATCH_DIR="/scratch/${USER}/작업 디렉토리"
 mkdir -p $SCRATCH_DIR
 
-export I_MPI_HYDRA_BOOTSTRAP=slurm
+export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=8
 export OMP_PROC_BIND=TRUE
 
-input_file="s8.inp"
-#TOTAL_CORES=$(($SLURM_JOB_NUM_NODES * $SLURM_NTASKS_PER_NODE * $SLURM_CPUS_PER_TASK))
+input_file="인풋 파일"
+
 TOTAL_CPUS=$((SLURM_NTASKS_PER_NODE * SLURM_CPUS_PER_TASK * SLURM_NNODES))
 CPUS_PER_NODE=$((SLURM_NTASKS_PER_NODE * SLURM_CPUS_PER_TASK))
 cat << EOF > abaqus_v6.env
