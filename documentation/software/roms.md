@@ -150,6 +150,9 @@ module load cray-netcdf-hdf5parallel
 module load cray-parallel-netcdf
 module list
 
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+
 # 2. 경로 설정
 ROMS_EXE=<ROMS 소스 경로>/bin_gnu/romsM
 RUN_PATH=<실행 경로>
