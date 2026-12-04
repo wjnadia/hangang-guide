@@ -26,9 +26,11 @@ OpenFOAM은 오픈소스 CFD(전산유체역학) 소프트웨어입니다. 이 �
 
 #### 1) 소스 다운로드
 
-OpenCFD에서 배포하는 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>` 소스 파일을 다운로드한 후, **같은 디렉터리 아래에** 두 디렉터리가 함께 존재하도록 압축을 해제합니다. (`<YYMM>`은 2자리 연도 + 2자리 월, 예: `v2512`)
+디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다. OpenCFD에서 배포하는 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>` 소스 파일을 다운로드한 후, **같은 디렉터리 아래에** 두 디렉터리가 함께 존재하도록 압축을 해제합니다. (`<YYMM>`은 2자리 연도 + 2자리 월, 예: `v2512`)
 
 ```bash
+$ ssh cdebug01
+
 $ tar xzf OpenFOAM-v<YYMM>.tgz
 $ tar xzf ThirdParty-v<YYMM>.tgz
 $ ls
@@ -106,13 +108,14 @@ $ ./Allwmake -j $(nproc) > build.log
 ```bash
 #!/bin/bash
 #SBATCH --job-name=openfoam_cpu
-#SBATCH --partition=<CPU 파티션명>
+#SBATCH --partition=normal_cpu
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=256       # CPU 파티션: 노드의 전체 코어 사용 권장
-#SBATCH --comment="field=mae;appl=openfoam"
+#SBATCH --hint=nomultithread
 #SBATCH --time=01:00:00
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
+#SBATCH --comment="field=ces;appl=openfoam"
 
 # 1. 환경 설정
 module purge
@@ -158,7 +161,8 @@ $ sbatch openfoam_cpu.sh
 
        # 수정 (--ntasks 값은 nCores와 동일해야 함)
        #SBATCH --ntasks=<nCores>
-       #SBATCH --partition=<CPU 파티션명>  
+       #SBATCH --partition=normal_cpu
+       #SBATCH --hint=nomultithread
        ```
    *   MPI 실행 명령
 
@@ -194,9 +198,13 @@ $ sbatch openfoam_cpu.sh
 
 #### 1) 소스 다운로드
 
+디버깅 노드(gdebug01 \~ gdebug02)에 접속해서 진행합니다.
+
 CPU 파티션과 동일하게 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>`을 같은 디렉터리 아래에 압축 해제합니다.
 
 ```bash
+$ssh gdebug01
+
 $ tar xzf OpenFOAM-v<YYMM>.tgz
 $ tar xzf ThirdParty-v<YYMM>.tgz
 ```
@@ -257,13 +265,15 @@ $ ./Allwmake -j $(nproc) > build.log
 ```bash
 #!/bin/bash
 #SBATCH --job-name=openfoam_gh200
-#SBATCH --partition=<GPU 파티션명>
+#SBATCH --partition=normal
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=256       # 288코어 전체보다 256코어(소켓당 64코어) 사용 권장
-#SBATCH --comment="field=mae;appl=openfoam"
+#SBATCH --hint=nomultithread
 #SBATCH --time=01:00:00
 #SBATCH --output=%x_%j.out
 #SBATCH --error=%x_%j.err
+#SBATCH --comment="field=ces;appl=openfoam"
+
 
 # 1. 환경 설정
 module purge
@@ -300,6 +310,7 @@ CPU 파티션의 벤치마크 실행 절차와 동일하며, `Allrun`의 SBATCH 
 #SBATCH --ntasks=<nCores>
 #SBATCH --ntasks-per-node=256
 #SBATCH --partition=<GPU 파티션명>
+#SBATCH --hint=nomultithread
 ```
 
 ```bash

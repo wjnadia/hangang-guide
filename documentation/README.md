@@ -72,14 +72,14 @@ layout:
 [nccl-slingshot.md](software/nccl-slingshot.md)
 {% endcontent-ref %}
 
-{% content-ref url="software/lammps-1.md" %}
-[lammps-1.md](software/lammps-1.md)
+{% content-ref url="software/lammps.md" %}
+[lammps.md](software/lammps.md)
 {% endcontent-ref %}
 
 {% content-ref url="software/gromacs.md" %}
 [gromacs.md](software/gromacs.md)
 {% endcontent-ref %}
 
-{% content-ref url="software/roms.md" %}
-[roms.md](software/roms.md)
+{% content-ref url="software/roms-1.md" %}
+[roms-1.md](software/roms-1.md)
 {% endcontent-ref %}

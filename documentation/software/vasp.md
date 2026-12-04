@@ -26,9 +26,13 @@ VASP(Vienna Ab initio Simulation Package)는 평면파 기반 제일원리(DFT) 
 
 #### 1) 소스 다운로드
 
+디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다.
+
 VASP 포털에서 라이선스에 해당하는 VASP 6.5.0 이후 버전 소스를 받아 압축을 해제합니다.
 
 ```bash
+$ ssh cdebug01
+
 $ tar xzf vasp.6.5.x.tgz
 $ cd vasp.6.5.x
 ```
@@ -306,7 +310,7 @@ vasp_gam  vasp_std
 #!/bin/bash
 #SBATCH --job-name=vasp_cpu
 #SBATCH --comment="field=mse;appl=vasp"
-#SBATCH --partition=<CPU 파티션명>
+#SBATCH --partition=normal_cpu
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=256
 #SBATCH --time=01:00:00
@@ -358,9 +362,13 @@ $ sbatch vasp_cpu.sh
 
 #### 1) 소스 다운로드
 
+디버깅 노드(gdebug01 \~ gdebug02)에 접속해서 진행합니다.
+
 CPU 파티션과 동일하게 VASP 6.5.0 이후 버전 소스를 받아 압축을 해제합니다.
 
 ```bash
+$ssh gdebug01
+
 $ tar xzf vasp.6.5.x.tgz
 $ cd vasp.6.5.x
 ```
@@ -477,7 +485,7 @@ $ make -j gam DEPS=1
 #!/bin/bash
 #SBATCH --job-name=vasp_gpu
 #SBATCH --comment="field=mse;appl=vasp"
-#SBATCH --partition=<GPU 파티션명>
+#SBATCH --partition=normal
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:4
 #SBATCH --ntasks-per-node=4
@@ -494,6 +502,8 @@ module load cudatoolkit/25.3_12.8 cray-pmi
 export MPICH_GPU_SUPPORT_ENABLED=1
 export FI_CXI_RX_MATCH_MODE=software
 export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_DISABLE_HOST_REGISTER=1
+
 
 VASP_BIN=/path/to/vasp.6.5.x/bin
 

@@ -12,14 +12,14 @@
 [nccl-slingshot.md](nccl-slingshot.md)
 {% endcontent-ref %}
 
-{% content-ref url="lammps-1.md" %}
-[lammps-1.md](lammps-1.md)
+{% content-ref url="lammps.md" %}
+[lammps.md](lammps.md)
 {% endcontent-ref %}
 
 {% content-ref url="gromacs.md" %}
 [gromacs.md](gromacs.md)
 {% endcontent-ref %}
 
-{% content-ref url="roms.md" %}
-[roms.md](roms.md)
+{% content-ref url="roms-1.md" %}
+[roms-1.md](roms-1.md)
 {% endcontent-ref %}
