@@ -2,9 +2,9 @@
 
 LAMMPS(Large-scale Atomic/Molecular Massively Parallel Simulator)는 분자동역학(MD) 시뮬레이션 프로그램입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 **GPU 파티션(GH200)**&#xC5D0;서 LAMMPS를 설치하고 실행하는 방법을 설명합니다.
 
-* 이 문서는 LAMMPS 소스의 **stable\_30Sep2026** 버전 기준입니다.
-* GPU 파티션에서는 **GPU 패키지**와 **KOKKOS 패키지** 두 가지 가속 방식을 사용할 수 있습니다.
-* 설치는 디버깅 노드(CPU: cdebug01 \~ cdebug04, GPU: gdebug01 또는 gdebug02)에서 진행합니다.
+> * 이 문서는 LAMMPS 소스의 **stable\_30Sep2026** 버전 기준입니다.
+> * GPU 파티션에서는 **GPU 패키지**와 **KOKKOS 패키지** 두 가지 가속 방식을 사용할 수 있습니다.
+> * 설치는 디버깅 노드(CPU: cdebug01 \~ cdebug04, GPU: gdebug01 또는 gdebug02)에서 진행합니다.
 
 ## 1. CPU 파티션
 
