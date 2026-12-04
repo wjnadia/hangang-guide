@@ -4,8 +4,7 @@ ROMS(Regional Ocean Modeling System)는 해양 및 연안 환경을 시뮬레이
 
 > * 기준 버전: **ROMS v3.9 (svn r1054)**
 > * 6호기 기본 환경에서 추가로 설치해야 하는 필수 라이브러리는 없습니다.
-> * 6호기에서는 **GNU 또는 Cray CCE 컴파일러**를 권장합니다. AOCC와 Intel은 GNU·CCE보다 계산 시간이 39\~58% 더 걸렸고, GNU와 CCE는 성능이 비슷해 안정성을 고려해 GNU를 주 컴파일러로 사용합니다.
-> * GPU 파티션 설치·실행 방법은 원본 보고서에 포함되어 있지 않습니다.
+> * 6호기에서는 **GNU 또는 Cray CCE 컴파일러**를 권장합니다.&#x20;
 
 ***
 
@@ -13,15 +12,7 @@ ROMS(Regional Ocean Modeling System)는 해양 및 연안 환경을 시뮬레이
 
 ### 설치 환경
 
-| 항목   | 내용                                   |
-| ---- | ------------------------------------ |
-| 시스템  | 6호기 한강 CPU 파티션                       |
-| OS   | SUSE Linux Enterprise Server 15 SP6  |
-| CPU  | AMD EPYC 9745 128-Core Processor × 2 |
-| 메모리  | 768 GB (노드당)                         |
-| 컴파일러 | GCC 14.2.0                           |
-| MPI  | Cray MPICH 9.1.0                     |
-| ROMS | v3.9 (r1054)                         |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 CPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>AMD EPYC 9745 128-Core Processor × 2</td></tr><tr><td>메모리</td><td>768 GB (노드당)</td></tr><tr><td>컴파일러</td><td>GCC 14.2.0</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>ROMS</td><td>v3.9 (r1054)</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -30,7 +21,7 @@ ROMS(Regional Ocean Modeling System)는 해양 및 연안 환경을 시뮬레이
 myroms.org의 svn 저장소에서 r1054를 받습니다. 다운로드 권한을 받으려면 myroms.org 포럼에 문의해야 할 수 있습니다. 소스다운로드 및 컴파일은 디버깅 노드(cdebug01 \~ cdebug04)에 접속해서 진행합니다.
 
 ```bash
-$ cdebug01
+$ ssh cdebug01
 
 $ export ROMS_HOME=<ROMS 소스 경로>
 $ svn checkout -r 1054 https://www.myroms.org/svn/src/trunk ${ROMS_HOME}
@@ -57,7 +48,7 @@ $ module load cray-parallel-netcdf
 
 #### 3) build 디렉터리 생성 및 설치 경로 설정
 
-ROMS는 cmake 대신 \*\*build script(`build_roms.sh`)\*\*로 빌드합니다. 샘플 build script를 복사해 수정하며, 빌드 디렉터리와 실행 파일 위치도 이 스크립트 안에서 지정합니다. (참고: [https://www.myroms.org/wiki/build\_roms](https://www.myroms.org/wiki/build_roms))
+ROMS는 cmake 대신 **build script(`build_roms.sh`)**&#xB85C; 빌드합니다. 샘플 build script를 복사해 수정하며, 빌드 디렉터리와 실행 파일 위치도 이 스크립트 안에서 지정합니다. (참고: [https://www.myroms.org/wiki/build\_roms](https://www.myroms.org/wiki/build_roms))
 
 ```bash
 $ cd ${ROMS_HOME}
@@ -90,13 +81,7 @@ FFLAGS += -O3 -ffast-math -march=znver5
 
 > * `-O3`를 적용합니다. `-march=znver5`는 계산 성능에 큰 영향은 없지만 명시적으로 포함합니다.
 >
-> (한강 파일럿 CPU 파티션, 4노드 1,024 프로세스 기준)
-
-| 구성           | 옵션                              | Wall time (sec) |
-| ------------ | ------------------------------- | --------------- |
-| GNU (Opt-O3) | `-O3 -ffast-math -march=znver5` | 102.73          |
-| GNU (O3)     | `-O3 -ffast-math`               | 102.98          |
-| GNU (O2)     | `-O2 -ffast-math`               | 105.82          |
+> (한강 CPU 파티션, 4노드 1,024 프로세스 기준)
 
 #### 5) 빌드 및 설치
 
@@ -118,27 +103,12 @@ $ ls -al bin_gnu/
 
 ### 나. 실행 방법
 
-> * 5호기와 달리 MPI 실행은 `mpirun`이 아니라 \*\*`srun`\*\*을 사용합니다.
-> * \*\*MPI 태스크 수 = `NtileI × NtileJ`\*\*가 되도록 입력 파일(`*.in`)의 타일 분할 값을 수정해야 합니다.
-> * 20노드(4,480 프로세스) 이상에서는 격자 분할이 너무 작아져 성능이 더 이상 좋아지지 않습니다. ROMS 3.9의 Tiling 제약과 한강의 NUMA 구조를 고려해 20노드·40노드에서는 \*\*노드당 224 프로세스(PPN)\*\*를 사용했습니다.
+> * 5호기와 달리 MPI 실행은 `mpirun`이 아니라 **`srun`**&#xC744; 사용합니다.
+> * **MPI 태스크 수 = `NtileI × NtileJ`**&#xAC00; 되도록 입력 파일(`*.in`)의 타일 분할 값을 수정해야 합니다.
 
 #### 입력 파일 준비
 
 벤치마크 입력(NWP 영역) 구성:
-
-| 항목                 | 값                                           |
-| ------------------ | ------------------------------------------- |
-| 헤더                 | `nwp.h`                                     |
-| 격자 해상도             | 898 × 1024 × 30 (ξ, η, vertical level)      |
-| 기본 도메인 분할          | 70 × 64                                     |
-| 3D 시간간격(dt)        | 60 sec                                      |
-| 2D 서브사이클링          | `ndtfast = 30`                              |
-| 적분 횟수              | `ntimes = 1440` (1일)                        |
-| Control file       | `roms_ens01.in`                             |
-| Grid               | `roms_grd_nwp_smooth4_waterpyte_ExpWJB3.nc` |
-| Initial condition  | `roms_clima_mercator_1999.nc`               |
-| Boundary condition | `roms_bry_mercator_1999.nc`                 |
-| 기타                 | forcing 파일들                                 |
 
 사용할 코어 수에 맞게 `*.in` 파일의 partition 정보를 수정합니다. 예: 2,048 프로세스(8노드 × 256)
 
