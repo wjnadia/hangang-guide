@@ -11,7 +11,7 @@
   * [사용자 지원](system/user-support.md)
 * [소프트웨어](software/README.md)
   * [Gaussian](software/gaussian.md)
-  * [ANSYS FLUENT 사용자 지침서](software/ansys-fluent.md)
+  * [ANSYS FLUENT](software/ansys-fluent.md)
   * [Abaqus 사용자 지침서](software/abaqus.md)
   * [Q CHEM v5.2 사용자 지침서](software/q-chem-v5.2.md)
   * [AI 프레임워크](software/ai.md)

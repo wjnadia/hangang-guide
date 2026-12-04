@@ -2,7 +2,7 @@
 hidden: true
 ---
 
-# ANSYS FLUENT 사용자 지침서
+# ANSYS FLUENT
 
 본 문서는 한강 시스템에서 ANSYS FLUENT 사용을 위한 기초적인 정보를 제공하고 있습니다. 따라서, ANSYS FLUENT 소프트웨어 사용법 및 6호기 시스템/리눅스 사용법 등은 포함되어 있지 않습니다. 6호기 시스템/리눅스 사용법에 대한 정보는 KISTI 홈페이지(https://wwww.ksc.re.kr)의 자료실 내에 한강 사용자 지침서 등을 참고 바랍니다.
 
@@ -78,6 +78,8 @@ $module load fluent/2026
 module purge
 module load fluent/2026_R1
 
+export FI_CXI_RX_MATCH_MODE=hybrid
+
 cd "${SLURM_SUBMIT_DIR}" || exit 1
 
 TOTAL_CPUS=$((SLURM_JOB_NUM_NODES * SLURM_NTASKS_PER_NODE))
@@ -147,11 +149,14 @@ fluent 3ddp -t${TOTAL_CPUS} \
 #SBATCH --gres=gpu:nvidia_gh200_120gb:4
 #SBATCH --exclusive
 #SBATCH --output=slurm-%j.out
-#SBATCH --export=ALL
 #SBATCH --comment="field=mae;appl=ansys"
 
 module purge
 module load fluent/2026_R1
+
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
 
 cd "${SLURM_SUBMIT_DIR}" || exit 1
 
