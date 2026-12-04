@@ -37,6 +37,10 @@ $ module load PrgEnv-cray/8.6.0
 $ module load craype-x86-turin
 $ module load cray-fftw
 $ module load cmake/4.2.3
+
+$ GCCDIR=/usr/lib64/gcc/x86_64-suse-linux/14
+$ export CFLAGS="--gcc-install-dir=$GCCDIR"
+$ export CXXFLAGS="--gcc-install-dir=$GCCDIR"
 ```
 
 #### 3) build 디렉터리 생성 및 설치 경로 설정
