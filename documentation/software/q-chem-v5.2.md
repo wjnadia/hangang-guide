@@ -57,7 +57,9 @@ module load qchem/v5.2
 
 INP="인풋 파일명"
 
+export FI_MR_CACHE_MONITOR=kdreg2
 export FI_CXI_RX_MATCH_MODE=hybrid
+
 export QC=$QCHEM
 export QCEXEDIR=$QCHEM/exe
 export QCMPI=SLURM
@@ -95,7 +97,9 @@ module load qchem/v5.2
 
 INP="인풋 파일명"
 
+export FI_MR_CACHE_MONITOR=kdreg2
 export FI_CXI_RX_MATCH_MODE=hybrid
+
 export QC=$QCHEM
 export QCEXEDIR=$QCHEM/exe
 export QCMPI=SLURM
