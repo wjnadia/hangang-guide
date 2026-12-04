@@ -1,6 +1,6 @@
 # VASP
 
-VASP(Vienna Ab initio Simulation Package)는 평면파 기반 제일원리(DFT) 전자구조 계산 프로그램입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 \*\*GPU 파티션(GH200)\*\*에서 VASP를 설치하고 실행하는 방법을 설명합니다.
+VASP(Vienna Ab initio Simulation Package)는 평면파 기반 제일원리(DFT) 전자구조 계산 프로그램입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 **GPU 파티션(GH200)**&#xC5D0;서 VASP를 설치하고 실행하는 방법을 설명합니다.
 
 > * VASP는 **6.5.0 버전부터** 아래 방법으로 컴파일할 수 있습니다.
 > * 6호기 기본 환경에서 추가로 설치해야 하는 필수 라이브러리는 없습니다.
@@ -12,15 +12,7 @@ VASP(Vienna Ab initio Simulation Package)는 평면파 기반 제일원리(DFT) 
 
 ### 설치 환경
 
-| 항목   | 내용                                                               |
-| ---- | ---------------------------------------------------------------- |
-| 시스템  | 6호기 한강 CPU 파티션                                                   |
-| OS   | SUSE Linux Enterprise Server 15 SP6                              |
-| CPU  | AMD EPYC 9745 128-Core Processor × 2                             |
-| 메모리  | 768 GB (노드당)                                                     |
-| 컴파일러 | AOCC 5.2.0 / Cray 21.0.0 / GNU 14.2.0 / Intel oneAPI 2025.3 중 선택 |
-| MPI  | Cray MPICH 9.1.0                                                 |
-| VASP | 6.5.0 이후 버전                                                      |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 CPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>AMD EPYC 9745 128-Core Processor × 2</td></tr><tr><td>메모리</td><td>768 GB (노드당)</td></tr><tr><td>컴파일러</td><td>AOCC 5.2.0 / Cray 21.0.0 / GNU 14.2.0 / Intel oneAPI 2025.3 중 선택</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>VASP</td><td>6.5.0 이후 버전</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -60,7 +52,7 @@ VASP는 별도의 build 디렉터리 없이 **소스 최상위 디렉터리에�
 
 #### 4) cmake/make 실행 (makefile.include 작성)
 
-VASP는 cmake를 사용하지 않고, 소스 최상위 디렉터리의 \*\*`makefile.include`\*\*로 빌드 옵션을 지정합니다. 사용할 컴파일러에 맞는 아래 내용으로 `makefile.include`를 작성합니다.
+VASP는 cmake를 사용하지 않고, 소스 최상위 디렉터리의 **`makefile.include`**&#xB85C; 빌드 옵션을 지정합니다. 사용할 컴파일러에 맞는 아래 내용으로 `makefile.include`를 작성합니다.
 
 <details>
 
@@ -300,7 +292,7 @@ vasp_gam  vasp_std
 
 ### 나. 실행 방법
 
-> 5호기와의 가장 큰 차이는 MPI 실행 명령이 `mpirun`이 아니라 \*\*`srun`\*\*이라는 점입니다.
+> 5호기와의 가장 큰 차이는 MPI 실행 명령이 `mpirun`이 아니라 **`srun`**&#xC774;라는 점입니다.
 
 #### 배치 스크립트 샘플 (`vasp_cpu.sh`)
 
@@ -348,15 +340,7 @@ $ sbatch vasp_cpu.sh
 
 ### 설치 환경
 
-| 항목   | 내용                                       |
-| ---- | ---------------------------------------- |
-| 시스템  | 6호기 한강 GPU 파티션                           |
-| OS   | SUSE Linux Enterprise Server 15 SP6      |
-| CPU  | NVIDIA GH200 Grace 72-Core Processor × 4 |
-| 메모리  | 480 GB (노드당)                             |
-| 컴파일러 | NVHPC 25.3 + CUDA 12.8                   |
-| MPI  | Cray MPICH 9.1.0                         |
-| VASP | 6.5.0 이후 버전                              |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 GPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>NVIDIA GH200 Grace 72-Core Processor × 4</td></tr><tr><td>메모리</td><td>480 GB (노드당)</td></tr><tr><td>컴파일러</td><td>NVHPC 25.3 + CUDA 12.8</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>VASP</td><td>6.5.0 이후 버전</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -367,7 +351,7 @@ $ sbatch vasp_cpu.sh
 CPU 파티션과 동일하게 VASP 6.5.0 이후 버전 소스를 받아 압축을 해제합니다.
 
 ```bash
-$ssh gdebug01
+$ ssh gdebug01
 
 $ tar xzf vasp.6.5.x.tgz
 $ cd vasp.6.5.x

@@ -1,6 +1,6 @@
 # OpenFOAM
 
-OpenFOAM은 오픈소스 CFD(전산유체역학) 소프트웨어입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 \*\*GPU 파티션(GH200 Grace CPU)\*\*에서 OpenFOAM을 설치하고 실행하는 방법을 설명합니다.
+OpenFOAM은 오픈소스 CFD(전산유체역학) 소프트웨어입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 **GPU 파티션(GH200 Grace CPU)**&#xC5D0;서 OpenFOAM을 설치하고 실행하는 방법을 설명합니다.
 
 > * OpenFOAM은 **v1912 버전부터** 아래 방법으로 컴파일할 수 있습니다.
 > * OpenFOAM은 OpenMP/thread를 지원하지 않으므로 **MPI 단독**으로 실행합니다.
@@ -12,15 +12,7 @@ OpenFOAM은 오픈소스 CFD(전산유체역학) 소프트웨어입니다. 이 �
 
 ### 설치 환경
 
-| 항목       | 내용                                   |
-| -------- | ------------------------------------ |
-| 시스템      | 6호기 한강 CPU 파티션                       |
-| OS       | SUSE Linux Enterprise Server 15 SP6  |
-| CPU      | AMD EPYC 9745 128-Core Processor × 2 |
-| 메모리      | 768 GB (노드당)                         |
-| 컴파일러     | GCC 14.2.0                           |
-| MPI      | Cray MPICH 9.1.0                     |
-| OpenFOAM | v1912 이후 버전                          |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 CPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>AMD EPYC 9745 128-Core Processor × 2</td></tr><tr><td>메모리</td><td>768 GB (노드당)</td></tr><tr><td>컴파일러</td><td>GCC 14.2.0</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>OpenFOAM</td><td>v1912 이후 버전</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -49,7 +41,7 @@ $ module load PrgEnv-gnu
 
 #### 3) build 디렉터리 생성 및 설치 경로 설정
 
-OpenFOAM은 별도의 build 디렉터리를 만들지 않고 \*\*소스 디렉터리 안에서 바로 빌드(in-source build)\*\*하며, 압축을 해제한 `OpenFOAM-v<YYMM>` 디렉터리가 곧 설치 경로가 됩니다. 이후 작업은 모두 이 디렉터리에서 진행합니다.
+OpenFOAM은 별도의 build 디렉터리를 만들지 않고 **소스 디렉터리 안에서 바로 빌드(in-source build)**&#xD558;며, 압축을 해제한 `OpenFOAM-v<YYMM>` 디렉터리가 곧 설치 경로가 됩니다. 이후 작업은 모두 이 디렉터리에서 진행합니다.
 
 ```bash
 $ cd OpenFOAM-v<YYMM>
@@ -97,9 +89,9 @@ $ ./Allwmake -j $(nproc) > build.log
 
 ### 나. 실행 방법
 
-> 5호기와의 가장 큰 차이는 MPI 실행 명령이 `mpirun`이 아니라 \*\*`srun`\*\*이라는 점입니다. 기존에 `runParallel`이나 `mpirun`으로 실행하던 부분은 `srun`으로 바꾸고, 관련 명령행도 `srun`에 맞게 수정해야 합니다.
+> 5호기와의 가장 큰 차이는 MPI 실행 명령이 `mpirun`이 아니라 **`srun`**&#xC774;라는 점입니다. 기존에 `runParallel`이나 `mpirun`으로 실행하던 부분은 `srun`으로 바꾸고, 관련 명령행도 `srun`에 맞게 수정해야 합니다.
 >
-> CPU 파티션(AMD CPU)에서는 노드의 \*\*모든 코어(256 코어)\*\*를 사용했을 때 가장 좋은 성능을 보였습니다.
+> CPU 파티션(AMD CPU)에서는 노드의 **모든 코어(256 코어)**&#xB97C; 사용했을 때 가장 좋은 성능을 보였습니다.
 
 #### 배치 스크립트 샘플 (`openfoam_cpu.sh`)
 
@@ -184,15 +176,7 @@ $ sbatch openfoam_cpu.sh
 
 ### 설치 환경
 
-| 항목       | 내용                                       |
-| -------- | ---------------------------------------- |
-| 시스템      | 6호기 한강 GPU 파티션                           |
-| OS       | SUSE Linux Enterprise Server 15 SP6      |
-| CPU      | NVIDIA GH200 Grace 72-Core Processor × 4 |
-| 메모리      | 480 GB (노드당)                             |
-| 컴파일러     | GCC 14.2.0                               |
-| MPI      | Cray MPICH 9.1.0                         |
-| OpenFOAM | v1912 이후 버전                              |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 GPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>NVIDIA GH200 Grace 72-Core Processor × 4</td></tr><tr><td>메모리</td><td>480 GB (노드당)</td></tr><tr><td>컴파일러</td><td>GCC 14.2.0</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>OpenFOAM</td><td>v1912 이후 버전</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -203,7 +187,7 @@ $ sbatch openfoam_cpu.sh
 CPU 파티션과 동일하게 `OpenFOAM-v<YYMM>`과 `ThirdParty-v<YYMM>`을 같은 디렉터리 아래에 압축 해제합니다.
 
 ```bash
-$ssh gdebug01
+$ ssh gdebug01
 
 $ tar xzf OpenFOAM-v<YYMM>.tgz
 $ tar xzf ThirdParty-v<YYMM>.tgz
@@ -254,9 +238,9 @@ $ ./Allwmake -j $(nproc) > build.log
 
 ### 나. 실행 방법
 
-> GH200 노드에서는 노드의 288 코어를 모두 사용하는 것보다 \*\*노드당 256 코어(GH200 소켓당 72 코어 중 64 코어)\*\*만 사용하는 것이 노드 확장성 측면에서 더 좋은 성능을 보였습니다.
+> GH200 노드에서는 노드의 288 코어를 모두 사용하는 것보다 **노드당 256 코어(GH200 소켓당 72 코어 중 64 코어)**&#xB9CC; 사용하는 것이 노드 확장성 측면에서 더 좋은 성능을 보였습니다.
 >
-> MPI 실행은 CPU 파티션과 동일하게 `mpirun` 대신 \*\*`srun`\*\*을 사용합니다.
+> MPI 실행은 CPU 파티션과 동일하게 `mpirun` 대신 **`srun`**&#xC744; 사용합니다.
 
 #### 배치 스크립트 샘플 (`openfoam_gpu.sh`)
 

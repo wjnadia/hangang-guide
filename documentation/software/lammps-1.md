@@ -1,6 +1,6 @@
 # LAMMPS
 
-LAMMPS(Large-scale Atomic/Molecular Massively Parallel Simulator)는 분자동역학(MD) 시뮬레이션 프로그램입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 \*\*GPU 파티션(GH200)\*\*에서 LAMMPS를 설치하고 실행하는 방법을 설명합니다.
+LAMMPS(Large-scale Atomic/Molecular Massively Parallel Simulator)는 분자동역학(MD) 시뮬레이션 프로그램입니다. 이 문서는 KISTI 6호기(한강) **CPU 파티션**과 **GPU 파티션(GH200)**&#xC5D0;서 LAMMPS를 설치하고 실행하는 방법을 설명합니다.
 
 * 이 문서는 LAMMPS 소스의 **stable\_30Sep2026** 버전 기준입니다.
 * GPU 파티션에서는 **GPU 패키지**와 **KOKKOS 패키지** 두 가지 가속 방식을 사용할 수 있습니다.
@@ -10,15 +10,7 @@ LAMMPS(Large-scale Atomic/Molecular Massively Parallel Simulator)는 분자동�
 
 ### 설치 환경
 
-| 항목     | 내용                                   |
-| ------ | ------------------------------------ |
-| 시스템    | 6호기 한강 CPU 파티션                       |
-| OS     | SUSE Linux Enterprise Server 15 SP6  |
-| CPU    | AMD EPYC 9745 128-Core Processor × 2 |
-| 메모리    | 768 GB (노드당)                         |
-| 컴파일러   | GNU (PrgEnv-gnu)                     |
-| MPI    | Cray MPICH 9.1.0                     |
-| LAMMPS | stable\_30Sep2026                    |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 CPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>AMD EPYC 9745 128-Core Processor × 2</td></tr><tr><td>메모리</td><td>768 GB (노드당)</td></tr><tr><td>컴파일러</td><td>GNU (PrgEnv-gnu)</td></tr><tr><td>MPI</td><td>Cray MPICH 9.1.0</td></tr><tr><td>LAMMPS</td><td>stable_30Sep2026</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
@@ -140,15 +132,7 @@ $ sbatch lammps_cpu.sh
 
 ### 설치 환경
 
-| 항목     | 내용                                       |
-| ------ | ---------------------------------------- |
-| 시스템    | 6호기 한강 GPU 파티션                           |
-| OS     | SUSE Linux Enterprise Server 15 SP6      |
-| CPU    | NVIDIA GH200 Grace 72-Core Processor × 4 |
-| 메모리    | 480 GB (노드당)                             |
-| 컴파일러   | NVHPC 25.3 + CUDA 12.8                   |
-| MPI    | Cray MPICH 9.0.1 (CUDA 12.x와 호환)         |
-| LAMMPS | stable\_30Sep2026                        |
+<table data-search="false"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>시스템</td><td>6호기 한강 GPU 파티션</td></tr><tr><td>OS</td><td>SUSE Linux Enterprise Server 15 SP6</td></tr><tr><td>CPU</td><td>NVIDIA GH200 Grace 72-Core Processor × 4</td></tr><tr><td>메모리</td><td>480 GB (노드당)</td></tr><tr><td>컴파일러</td><td>NVHPC 25.3 + CUDA 12.8</td></tr><tr><td>MPI</td><td>Cray MPICH 9.0.1 (CUDA 12.x와 호환)</td></tr><tr><td>LAMMPS</td><td>stable_30Sep2026</td></tr></tbody></table>
 
 ### 가. 설치 방법
 
