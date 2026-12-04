@@ -13,7 +13,7 @@
   * [Gaussian](software/gaussian.md)
   * [ANSYS FLUENT](software/ansys-fluent.md)
   * [Abaqus](software/abaqus.md)
-  * [Q CHEM v5.2 사용자 지침서](software/q-chem-v5.2.md)
+  * [Q-CHEM v5.2](software/q-chem-v5.2.md)
   * [AI 프레임워크](software/ai.md)
   * [PyTorch](software/pytorch.md)
   * [NCCL 활용 및 Slingshot 연동](software/nccl-slingshot.md)

@@ -2,7 +2,7 @@
 hidden: true
 ---
 
-# Q CHEM v5.2 사용자 지침서
+# Q-CHEM v5.2
 
 슈퍼컴퓨팅인프라센터 2026.11.23. 16:37
 
@@ -55,8 +55,9 @@ cd $SLURM_SUBMIT_DIR
 module purge
 module load qchem/v5.2
 
-INP="taxol_cc.in"
+INP="인풋 파일명"
 
+export FI_CXI_RX_MATCH_MODE=hybrid
 export QC=$QCHEM
 export QCEXEDIR=$QCHEM/exe
 export QCMPI=SLURM
@@ -92,8 +93,9 @@ cd $SLURM_SUBMIT_DIR
 module purge
 module load qchem/v5.2
 
-INP="taxol_cc.in"
+INP="인풋 파일명"
 
+export FI_CXI_RX_MATCH_MODE=hybrid
 export QC=$QCHEM
 export QCEXEDIR=$QCHEM/exe
 export QCMPI=SLURM
