@@ -134,6 +134,8 @@ GMX_DIR=<설치 경로>
 TPR=<STMV 경로>/stmv/topol.tpr
 
 ulimit -s unlimited
+export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 export OMP_PLACES=cores
 export OMP_PROC_BIND=close
@@ -265,6 +267,8 @@ GMX_DIR=<설치 경로>
 TPR=<STMV 경로>/stmv/topol.tpr
 
 ulimit -s unlimited
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=1
 export GMX_MAXBACKUP=-1
 
@@ -401,6 +405,9 @@ GMX_DIR=<설치 경로>
 TPR=<STMV 경로>/stmv/topol.tpr
 
 ulimit -s unlimited
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 export MPICH_GPU_SUPPORT_ENABLED=1      # GPU 직접 통신
 export GMX_FORCE_GPU_AWARE_MPI=1
