@@ -116,6 +116,7 @@ module load PrgEnv-gnu
 
 # Environment variable for cray-mpich & libfablic
 export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
 
 srun -N 4 -n 64 ./my_mpi_code    # You should use srun instead of mpirun!
 ```
