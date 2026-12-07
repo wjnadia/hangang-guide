@@ -20,6 +20,15 @@
 [gromacs.md](gromacs.md)
 {% endcontent-ref %}
 
-{% content-ref url="roms-1.md" %}
-[roms-1.md](roms-1.md)
+{% content-ref url="roms.md" %}
+[roms.md](roms.md)
 {% endcontent-ref %}
+
+{% content-ref url="openfoam.md" %}
+[openfoam.md](openfoam.md)
+{% endcontent-ref %}
+
+{% content-ref url="vasp.md" %}
+[vasp.md](vasp.md)
+{% endcontent-ref %}
+

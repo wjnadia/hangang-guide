@@ -80,6 +80,14 @@ layout:
 [gromacs.md](software/gromacs.md)
 {% endcontent-ref %}
 
-{% content-ref url="software/roms-1.md" %}
-[roms-1.md](software/roms-1.md)
+{% content-ref url="software/roms.md" %}
+[roms.md](software/roms.md)
+{% endcontent-ref %}
+
+{% content-ref url="software/openfoam.md" %}
+[openfoam.md](software/openfoam.md)
+{% endcontent-ref %}
+
+{% content-ref url="software/vasp.md" %}
+[vasp.md](software/vasp.md)
 {% endcontent-ref %}
