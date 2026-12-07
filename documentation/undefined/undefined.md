@@ -70,10 +70,15 @@ setfacl -m g:team01:rx sample.sh
 2. cd /scratch                      # /scratch 경로로 이동
 3. setfacl -m u:user02:x user01     # 하위 shared디렉토리 이외는 접근하지 못하도록 상위디렉토리에 x만 부여
 4. cd user01                        # 현재경로: /scratch/user01
-5. setfacl -m u:user02:rwx shared   # user02에게 shared 디렉토리에 읽기/쓰기/실행 권한 부여
+5. setfacl -m u:user02:rwx shared   # user02에게 shared 디렉토리에 읽기/쓰기/실행 권한 부여/
 ```
 
-
+```
+// 절대경로 사용시
+1. user01 계정으로 로그인
+2. setfacl -m u:user02:x /scratch/user01            # /scratch/user01에 x만 부여
+3. setfacl -m u:user02:rwx /scratch/user01/shared   # /scratch/user01/shared에 rwx 권한 부여 
+```
 
 ### 3. 권한 삭제 방법 <a href="#id-3" id="id-3"></a>
 
