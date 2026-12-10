@@ -128,8 +128,8 @@ $ ls -la .usepodman
 $ exit                # 로그아웃 후 다시 로그인
 
 ## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:deepspeed-aarch64' 이미지 빌드
-# 로그인 노드는 사용자 별 프로세스 수 및 메모리 용량에 제한이 있기 때문에, Slurm 대화형 작업으로 할당 받은 
-# 계산 노드에서 이미지 빌드를 권장함
+# 로그인 노드는 사용자 별 프로세스 수 및 메모리 용량에 제한이 있기 때문에, 디버깅 노드(gdebug01~04) 
+# 또는 Slurm 대화형 작업으로 할당 받은 계산 노드에서 이미지 빌드를 권장함
 $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus-per-node=4 \
 --exclusive --time=10:00:00 
 
@@ -392,7 +392,7 @@ grep -E 'Selected provider|Using network' <작업출력파일>
 {% endhint %}
 
 {% hint style="info" %}
-용량이 크고 시간이 오래 걸리는 이미지 빌드는 다수 사용자가 공유하는 로그인 노드 보다, Slurm 대화형 작업으로 할당 받은 전용 계산 노드에서 수행하는 것을 권장합니다.  &#x20;
+용량이 크고 시간이 오래 걸리는 이미지 빌드는 다수 사용자가 공유하는 로그인 노드 보다, 디버깅  노드( gdebug01\~04) 또는 Slurm 대화형 작업으로 할당 받은 전용 계산 노드에서 수행하는 것을 권장합니다.  &#x20;
 
 ```
 # slurm 대화식 작업으로 계산 노드 할당 및 접속 
