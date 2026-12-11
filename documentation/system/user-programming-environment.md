@@ -8,7 +8,7 @@
 
 ### 1. 모듈 환경 기본 명령어
 
-<table><thead><tr><th>명령어</th><th width="252">설명</th><th>예시</th></tr></thead><tbody><tr><td><code>module avail</code> (<code>av</code>)</td><td>설정 가능한 모듈 환경 리스트 출력</td><td><code>module av</code><br><code>module av cuda</code></td></tr><tr><td><code>module list</code> (<code>li</code>)</td><td>현재 설정된 모듈 환경 출력</td><td><code>module li</code></td></tr><tr><td><code>module show module_name</code></td><td>모듈 환경의 환경변수 및 설치 경로 확인</td><td><code>module show cuda/12.9</code></td></tr><tr><td><code>module load module_name</code></td><td>사용할 모듈 환경 추가</td><td><code>module load cuda/12.9</code></td></tr><tr><td><code>module unload module_name</code></td><td>설정한 모듈 환경 제거</td><td><code>module unload cuda/12.9</code></td></tr><tr><td><code>module swap module_name1 module_name2</code></td><td>모듈 환경 교체</td><td><code>module swap PrgEnv-cray PrgEnv-nvidia</code></td></tr><tr><td><code>module purge</code></td><td>현재 설정된 모든 모듈 환경 일괄 삭제</td><td><code>module purge</code></td></tr></tbody></table>
+<table data-search="false"><thead><tr><th>명령어</th><th width="252">설명</th><th>예시</th></tr></thead><tbody><tr><td><code>module avail</code> (<code>av</code>)</td><td>설정 가능한 모듈 환경 리스트 출력</td><td><code>module av</code><br><code>module av cuda</code></td></tr><tr><td><code>module list</code> (<code>li</code>)</td><td>현재 설정된 모듈 환경 출력</td><td><code>module li</code></td></tr><tr><td><code>module show module_name</code></td><td>모듈 환경의 환경변수 및 설치 경로 확인</td><td><code>module show cuda/12.9</code></td></tr><tr><td><code>module load module_name</code></td><td>사용할 모듈 환경 추가</td><td><code>module load cuda/12.9</code></td></tr><tr><td><code>module unload module_name</code></td><td>설정한 모듈 환경 제거</td><td><code>module unload cuda/12.9</code></td></tr><tr><td><code>module swap module_name1 module_name2</code></td><td>모듈 환경 교체</td><td><code>module swap PrgEnv-cray PrgEnv-nvidia</code></td></tr><tr><td><code>module purge</code></td><td>현재 설정된 모든 모듈 환경 일괄 삭제</td><td><code>module purge</code></td></tr></tbody></table>
 
 ***
 
@@ -308,54 +308,68 @@ Copyright (c) 2025, NVIDIA CORPORATION & AFFILIATES.  All rights reserved.
 
 #### 4) CUDA 버전 변경
 
-GPU 노드에서는 NVIDIA HPC SDK(nvidia 모듈) 버전과 CUDA(cuda 모듈) 버전을 함께 변경하여 원하는 CUDA 버전을 사용할 수 있습니다. CUDA 버전은 사용하는 NVIDIA HPC SDK 버전과 호환되는 조합으로 설정해야 합니다.
+GPU 노드에서는 NVIDIA HPC SDK(`nvidia` 모듈) 버전과 CUDA(`cuda` 모듈) 버전을 함께 바꿔 원하는 CUDA 버전을 사용할 수 있습니다. 기본 환경(`nvidia/26.3` + `cuda/13.1_26.3`)의 CUDA 버전은 **13.1**입니다. 다른 버전이 필요하면 사용하는 NVIDIA HPC SDK 버전과 호환되는 조합으로 설정해야 합니다.
 
-**사용 가능한 조합**
+##### **사용 가능한 조합**
 
-| NVIDIA HPC SDK   | CUDA 모듈         | CUDA 버전 |
-| ---------------- | --------------- | ------- |
-| nvidia/25.3      | cuda/12.8       | 12.8    |
-| nvidia/26.3 (기본) | cuda/12.9\_26.3 | 12.9    |
-| nvidia/26.5      | cuda/13.2\_26.5 | 13.2    |
+`cuda` 모듈 이름은 `cuda/<CUDA 버전>_<NVIDIA HPC SDK 버전>` 형식입니다. 사용하는 `nvidia` 모듈과 SDK 버전이 일치하는 `cuda` 모듈을 로드합니다. (단, `cuda/12.8`은 `nvidia/25.3`용입니다.)
 
-**설정 순서**
+<table data-search="false"><thead><tr><th>NVIDIA HPC SDK</th><th width="123.1015625">CUDA 버전</th><th>CUDA 모듈</th><th>비고</th></tr></thead><tbody><tr><td>nvidia/25.3</td><td>12.8</td><td>cuda/12.8</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>12.9</td><td>cuda/12.9_25.9</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>13.0</td><td>cuda/13.0_25.9</td><td></td></tr><tr><td>nvidia/26.3 (기본)</td><td>12.9</td><td>cuda/12.9_26.3</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td><strong>nvidia/26.3 (기본)</strong></td><td><strong>13.1</strong></td><td><strong>cuda/13.1_26.3 (기본)</strong></td><td><strong>기본 환경</strong></td></tr><tr><td>nvidia/26.5</td><td>12.9</td><td>cuda/12.9_26.5</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.5</td><td>13.2</td><td>cuda/13.2_26.5</td><td></td></tr><tr><td>nvidia/26.11</td><td>12.9</td><td>cuda/12.9_26.11</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.11</td><td>13.4</td><td>cuda/13.4_26.11</td><td></td></tr></tbody></table>
 
-1. module purge로 기존 모듈 환경을 초기화합니다.
-2. craype-arm-grace,PrgEnv-nvidia 모듈을 로드합니다.
-3. 필요한 경우 module swap으로 nvidia 모듈 버전을 변경합니다.
-4. 해당 버전에 맞는 cuda 모듈을 로드합니다.
-5. craype-accel-nvidia90 모듈을 로드합니다. (반드시 cuda 모듈 다음에 로드합니다.)
+※ CUDA 12.x를 사용할 때는 `cray-mpich/9.0.1`로 변경하고, 모든 모듈을 로드한 뒤 `$CRAY_LD_LIBRARY_PATH`를 `LD_LIBRARY_PATH`에 추가합니다.
 
-예제 1) CUDA 12.8 사용 (NVIDIA HPC SDK 25.3)
+##### **설정 순서**
+
+1. `module purge`로 기존 모듈 환경을 초기화합니다.
+2. `PrgEnv-nvidia`, `craype-arm-grace` 모듈을 로드합니다.
+3. 필요한 경우 `module swap`으로 `nvidia` 모듈 버전을 바꿉니다.
+4. 해당 버전에 맞는 `cuda` 모듈을 로드합니다. 기본 CUDA 13.1은 버전을 지정하지 않고 `module load cuda`로 로드할 수 있습니다.
+5. CUDA 12.x를 사용할 때는 `cray-mpich/9.0.1`로 변경합니다.
+6. `craype-accel-nvidia90` 모듈을 로드합니다. (반드시 `cuda` 모듈 다음에 로드합니다.)
+7. CUDA 12.x를 사용할 때는 `$CRAY_LD_LIBRARY_PATH`를 `LD_LIBRARY_PATH`에 추가합니다.
+
+
+
+**예제 1) 기본 환경: CUDA 13.1 사용 (기본 NVIDIA HPC SDK 26.3)**
+
+```bash
+$ module purge
+$ module load PrgEnv-nvidia
+$ module load craype-arm-grace
+$ module load cuda cray-pmi
+$ module load craype-accel-nvidia90
+```
+
+**예제 2) CUDA 12.8 사용 (NVIDIA HPC SDK 25.3)**
 
 ```bash
 $ module purge
 $ module load PrgEnv-nvidia
 $ module load craype-arm-grace
 $ module swap nvidia/26.3 nvidia/25.3
-$ module swap cray-mpich/9.1.0 cray-mpich/9.0.1  #Cuda 12.x는 cray-mpich/9.0.1과 호환
+$ module swap cray-mpich/9.1.0 cray-mpich/9.0.1   # CUDA 12.x는 cray-mpich/9.0.1과 호환
 $ module load cuda/12.8
 $ module swap cray-libsci cray-libsci/25.09.0
 $ module load cray-pmi/6.1.16
 $ module load craype-accel-nvidia90
-export LD_LIBRARY_PATH=/opt/cray/pe/mpich/9.0.1/gtl/lib/:$LD_LIBRARY_PATH
+$ export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
 ```
 
-예제 2) CUDA 12.9 사용 (기본 NVIDIA HPC SDK 26.3)
+**예제 3) CUDA 12.9 사용 (기본 NVIDIA HPC SDK 26.3)**
 
 ```bash
 $ module purge
 $ module load PrgEnv-nvidia
 $ module load craype-arm-grace
 $ module load cuda/12.9_26.3
-$ module swap cray-mpich/9.1.0 cray-mpich/9.0.1  #Cuda 12.x는 cray-mpich/9.0.1과 호환
+$ module swap cray-mpich/9.1.0 cray-mpich/9.0.1   # CUDA 12.x는 cray-mpich/9.0.1과 호환
 $ module swap cray-libsci cray-libsci/25.09.0
 $ module load cray-pmi/6.1.16
 $ module load craype-accel-nvidia90
-export LD_LIBRARY_PATH=/opt/cray/pe/mpich/9.0.1/gtl/lib/:$LD_LIBRARY_PATH
+$ export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
 ```
 
-예제 3) CUDA 13.2 사용 (NVIDIA HPC SDK 26.5)
+**예제 4) CUDA 13.2 사용 (NVIDIA HPC SDK 26.5)**
 
 ```bash
 $ module purge
@@ -365,7 +379,6 @@ $ module swap nvidia/26.3 nvidia/26.5
 $ module load cuda/13.2_26.5
 $ module load cray-pmi
 $ module load craype-accel-nvidia90
-export LD_LIBRARY_PATH=$CUDA_HOME/compat:$LD_LIBRARY_PATH  #cuda 13.x 호환 라이브러리 로드
 ```
 {% endtab %}
 
