@@ -202,13 +202,9 @@ cmake/4.4.3                    grads/2.2.1(default)           ncview/2.1.11(defa
 {% tab title="GPU 노드" %}
 #### **1) 지원 컴파일러**
 
-* GPU 노드에서는 GNU/Cray/Nvidia 컴파일러를 지원합니다.
+GPU 노드에서는 GNU/Cray/Nvidia 컴파일러를 지원합니다.
 
-| 컴파일러   | 지원 버전                           | 모듈                                                          |
-| ------ | ------------------------------- | ----------------------------------------------------------- |
-| GNU    | 12.3.0, 13.3.1, 14.2.0(default) | gcc-native/12, gcc-native/13, gcc-native/14(default)        |
-| Cray   | 20.0, 21.0(default)             | cce/20.0.0, cce/21.0.0(default)                             |
-| NVIDIA | 25.3, 25.9, 26.3(default), 26.5 | nvidia/25.3, nvidia/25.9, nvidia/26.3(default), nvidia/26.5 |
+<table><thead><tr><th width="125.08203125">컴파일러</th><th>지원 버전</th><th>모듈</th></tr></thead><tbody><tr><td>GNU</td><td>12.3.0, 13.3.1, 14.2.0(default)</td><td>gcc-native/12, gcc-native/13, gcc-native/14(default)</td></tr><tr><td>Cray</td><td>20.0, 21.0(default)</td><td>cce/20.0.0, cce/21.0.0(default)</td></tr><tr><td>NVIDIA</td><td>25.3, 25.9, 26.3(default), 26.5</td><td>nvidia/25.3, nvidia/25.9, nvidia/26.3(default), nvidia/26.5</td></tr></tbody></table>
 
 #### **2) 컴파일 환경 설정**
 
@@ -280,11 +276,7 @@ Cray PE 환경에서는 컴파일을 위해 wrapper 명령(`ftn`/`cc`/`CC`)을 �
 
 Wrapper 명령은 현재 로드된 PrgEnv-xxx 모듈에 따라 실제 컴파일러(Cray, GNU, NVIDIA 등)를 자동으로 호출하며, 함께 로드된 라이브러리 모듈(cray-mpich, cray-libsci, cray-fftw 등)의 헤더 경로와 링크 옵션도 자동으로 추가합니다. 따라서 사용자는 컴파일러 종류와 관계없이 동일한 명령을 사용할 수 있고, -I, -L, -l 옵션을 직접 지정하지 않아도 됩니다. MPI 코드 컴파일도 wrapper 명령을 그대로 사용합니다.
 
-| Wrapper |                                 설명                                 |
-| :-----: | :----------------------------------------------------------------: |
-|  `ftn`  | Fortran 코드 컴파일 명령이고 Nvidia 환경이라면 `nvfortran` or `mpif90` 대신 사용합니다. |
-|   `cc`  |       C 코드 컴파일 명령이고 Nvidia 환경이라면 `nvcc` or `mpicc` 대신 사용합니다.       |
-|   `CC`  |      C++ 코드 컴파일 명령이고 Nvidia 환경이라면 `nvc++` or `mpiCC` 대신 사용합니다.     |
+<table><thead><tr><th width="90.17578125">Wrapper</th><th>설명</th></tr></thead><tbody><tr><td><code>ftn</code></td><td>Fortran 코드 컴파일 명령이고 Nvidia 환경이라면 <code>nvfortran</code> or <code>mpif90</code> 대신 사용합니다.</td></tr><tr><td><code>cc</code></td><td>C 코드 컴파일 명령이고 Nvidia 환경이라면 <code>nvcc</code> or <code>mpicc</code> 대신 사용합니다.</td></tr><tr><td><code>CC</code></td><td>C++ 코드 컴파일 명령이고 Nvidia 환경이라면 <code>nvc++</code> or <code>mpiCC</code> 대신 사용합니다.</td></tr></tbody></table>
 
 다음은 PrgEnv-nvidia 모듈만 올린 후 wrapper 명령 ftn, cc, CC에서 사용하는 NVIDIA 컴파일러 버전을 확인한 것입니다.
 
@@ -314,7 +306,7 @@ GPU 노드에서는 NVIDIA HPC SDK(`nvidia` 모듈) 버전과 CUDA(`cuda` 모듈
 
 `cuda` 모듈 이름은 `cuda/<CUDA 버전>_<NVIDIA HPC SDK 버전>` 형식입니다. 사용하는 `nvidia` 모듈과 SDK 버전이 일치하는 `cuda` 모듈을 로드합니다. (단, `cuda/12.8`은 `nvidia/25.3`용입니다.)
 
-<table data-search="false"><thead><tr><th>NVIDIA HPC SDK</th><th width="123.1015625">CUDA 버전</th><th>CUDA 모듈</th><th>비고</th></tr></thead><tbody><tr><td>nvidia/25.3</td><td>12.8</td><td>cuda/12.8</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>12.9</td><td>cuda/12.9_25.9</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>13.0</td><td>cuda/13.0_25.9</td><td></td></tr><tr><td>nvidia/26.3 (기본)</td><td>12.9</td><td>cuda/12.9_26.3</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td><strong>nvidia/26.3 (기본)</strong></td><td><strong>13.1</strong></td><td><strong>cuda/13.1_26.3 (기본)</strong></td><td><strong>기본 환경</strong></td></tr><tr><td>nvidia/26.5</td><td>12.9</td><td>cuda/12.9_26.5</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.5</td><td>13.2</td><td>cuda/13.2_26.5</td><td></td></tr><tr><td>nvidia/26.11</td><td>12.9</td><td>cuda/12.9_26.11</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.11</td><td>13.4</td><td>cuda/13.4_26.11</td><td></td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="184.90625">NVIDIA HPC SDK</th><th width="135.6796875">CUDA 버전</th><th>CUDA 모듈</th><th>비고</th></tr></thead><tbody><tr><td>nvidia/25.3</td><td>12.8</td><td>cuda/12.8</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>12.9</td><td>cuda/12.9_25.9</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/25.9</td><td>13.0</td><td>cuda/13.0_25.9</td><td></td></tr><tr><td>nvidia/26.3 (기본)</td><td>12.9</td><td>cuda/12.9_26.3</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td><strong>nvidia/26.3 (기본)</strong></td><td><strong>13.1</strong></td><td><strong>cuda/13.1_26.3 (기본)</strong></td><td><strong>기본 환경</strong></td></tr><tr><td>nvidia/26.5</td><td>12.9</td><td>cuda/12.9_26.5</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.5</td><td>13.2</td><td>cuda/13.2_26.5</td><td></td></tr><tr><td>nvidia/26.11</td><td>12.9</td><td>cuda/12.9_26.11</td><td>cray-mpich/9.0.1 사용</td></tr><tr><td>nvidia/26.11</td><td>13.4</td><td>cuda/13.4_26.11</td><td></td></tr></tbody></table>
 
 ※ CUDA 12.x를 사용할 때는 `cray-mpich/9.0.1`로 변경하고, 모든 모듈을 로드한 뒤 `$CRAY_LD_LIBRARY_PATH`를 `LD_LIBRARY_PATH`에 추가합니다.
 
@@ -387,12 +379,7 @@ $ module load craype-accel-nvidia90
 
 CPU 노드에서는 GNU/Cray/AOCC/Intel 컴파일러를 지원합니다.
 
-| 컴파일러  | 지원 버전                                        | 모듈                                                                |
-| ----- | -------------------------------------------- | ----------------------------------------------------------------- |
-| GNU   | 12.3.0, 13.3.1, 14.2.0(default)              | gcc-native/12, gcc-native/13, gcc-native/14(default)              |
-| Cray  | 20.0, 21.0(default)                          | cce/20.0.0, cce/21.0.0(default)                                   |
-| AOCC  | 5.0, 5.1, 5.2(default)                       | aocc/5.0.0, aocc/5.1.0, aocc/5.2.0(default)                       |
-| Intel | 2021.10, 2024.2.1, 2025.3.2(default), 2026.1 | intel/2023.2.4, intel/2024.2, intel/2025.3(default), intel/2026.1 |
+<table><thead><tr><th width="124.953125">컴파일러</th><th>지원 버전</th><th>모듈</th></tr></thead><tbody><tr><td>GNU</td><td>12.3.0, 13.3.1, 14.2.0(default)</td><td>gcc-native/12, gcc-native/13, gcc-native/14(default)</td></tr><tr><td>Cray</td><td>20.0, 21.0(default)</td><td>cce/20.0.0, cce/21.0.0(default)</td></tr><tr><td>AOCC</td><td>5.0, 5.1, 5.2(default)</td><td>aocc/5.0.0, aocc/5.1.0, aocc/5.2.0(default)</td></tr><tr><td>Intel</td><td>2021.10, 2024.2.1, 2025.3.2(default), 2026.1</td><td>intel/2023.2.4, intel/2024.2, intel/2025.3(default), intel/2026.1</td></tr></tbody></table>
 
 Intel 2021.10 버전은 intel/2023.2.4 모듈로 제공됩니다.
 
@@ -486,11 +473,7 @@ Cray PE 환경에서는 컴파일을 위해 wrapper 명령(ftn/cc/CC)을 사용�
 
 Wrapper 명령은 현재 로드된 PrgEnv-xxx 모듈에 따라 실제 컴파일러(Cray, GNU, NVIDIA 등)를 자동으로 호출하며, 함께 로드된 라이브러리 모듈(cray-mpich, cray-libsci, cray-fftw 등)의 헤더 경로와 링크 옵션도 자동으로 추가합니다. 따라서 사용자는 컴파일러 종류와 관계없이 동일한 명령을 사용할 수 있고, -I, -L, -l 옵션을 직접 지정하지 않아도 됩니다. MPI 코드 컴파일도 wrapper 명령을 그대로 사용합니다.
 
-| Wrapper | 설명                                                             |
-| ------- | -------------------------------------------------------------- |
-| `ftn`   | Fortran 코드 컴파일 명령이고 GNU 환경이라면 `gfortran` or `mpif90` 대신 사용합니다. |
-| `cc`    | C 코드 컴파일 명령이고 GNU 환경이라면 `gcc` or `mpicc` 대신 사용합니다.             |
-| `CC`    | C++ 코드 컴파일 명령이고 GNU 환경이라면 `g++` or `mpiCC` 대신 사용합니다.           |
+<table><thead><tr><th width="89.8203125">Wrapper</th><th>설명</th></tr></thead><tbody><tr><td><code>ftn</code></td><td>Fortran 코드 컴파일 명령이고 GNU 환경이라면 <code>gfortran</code> or <code>mpif90</code> 대신 사용합니다.</td></tr><tr><td><code>cc</code></td><td>C 코드 컴파일 명령이고 GNU 환경이라면 <code>gcc</code> or <code>mpicc</code> 대신 사용합니다.</td></tr><tr><td><code>CC</code></td><td>C++ 코드 컴파일 명령이고 GNU 환경이라면 <code>g++</code> or <code>mpiCC</code> 대신 사용합니다.</td></tr></tbody></table>
 
 다음은 PrgEnv-gnu 모듈만 올린 후 wrapper 명령 ftn, cc, CC에서 사용하는 GCC 컴파일러 버전을 확인한 것입니다.
 
