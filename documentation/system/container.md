@@ -34,6 +34,14 @@ layout:
 
 또한, 병렬 연산 및 분산  학습 작업에서 고성능 네트워크(Slingshot) 기반의 MPI 및 NCCL 환경 구성을 지원하는 컨테이너 런타임 Wrapper(**kisti-container**)을 제공하고 있습니다.   &#x20;
 
+{% hint style="info" %}
+**SingularityCE 미지원 안내**
+
+한강 시스템에서는 **SingularityCE를 지원하지 않으며, Apptainer 사용을 권장합니다.**
+
+SingularityCE 개발사인 Sylabs가 2026년 10월 25일부로 제품의 개발 및 기술지원을 종료함에 따라, 향후 보안 업데이트와 유지보수의 지속성을 확보하기 어려워 공식 지원 대상에서 제외하였습니다.
+{% endhint %}
+
 
 
 ## 나. 빠른 따라해 보기
