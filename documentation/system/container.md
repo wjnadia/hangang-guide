@@ -37,9 +37,11 @@ layout:
 {% hint style="info" %}
 **SingularityCE 미지원 안내**
 
-한강 시스템에서는 **SingularityCE를 지원하지 않으며, Apptainer 사용을 권장합니다.**
+한강 시스템에서는 **SingularityCE를 지원하지 않으며, Apptainer\* 사용을 권장합니다.**
 
 SingularityCE 개발사인 Sylabs가 2026년 10월 25일부로 제품의 개발 및 기술지원을 종료함에 따라, 향후 보안 업데이트와 유지보수의 지속성을 확보하기 어려워 공식 지원 대상에서 제외하였습니다.
+
+\*Apptainer :  Singularity에서 분리되어 발전한 오픈소스 컨테이너 런타임으로, 대부분의 이미지 형식과 사용 방식이 서로 호환됩니다.
 {% endhint %}
 
 
