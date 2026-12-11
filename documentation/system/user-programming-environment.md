@@ -517,7 +517,7 @@ $ module swap cray-mpich/9.1.0 cray-mpich/9.0.1  #Cuda 12.x는 cray-mpich/9.0.1�
 $ module swap cray-libsci cray-libsci/25.09.0
 $ module load cray-pmi/6.1.16
 $ module load craype-accel-nvidia90
-export LD_LIBRARY_PATH=/opt/cray/pe/mpich/9.0.1/gtl/lib/:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
 ```
 
 #### **2) 컴파일 및 링크**
