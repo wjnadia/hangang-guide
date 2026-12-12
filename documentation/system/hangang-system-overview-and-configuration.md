@@ -123,15 +123,15 @@ lfs pool_list scratch.disk
 
 한강 시스템은 작업 특성에 따라 `/scratch`와 `/appsdata`를 구분하여 사용합니다. 두 파일시스템 모두 Flash와 HDD 계층을 제공하며, 각 용도에 맞는 데이터 배치 정책을 적용합니다.
 
-<table data-header-hidden><thead><tr><th width="158"></th><th width="206"></th><th width="196"></th><th width="199"></th></tr></thead><tbody><tr><td>구분</td><td><code>/home01</code></td><td><code>/scratch</code></td><td><code>/appsdata</code></td></tr><tr><td>권장 용도</td><td>사용자 기본 디렉터리</td><td>AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td>전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td>주요 활용</td><td>사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td>학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td>대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td>용량 한도</td><td>64 GB (user)</td><td>80 TB (group)</td><td>20 TB (group)</td></tr><tr><td>그룹별 파일 수 한도</td><td>50만 개</td><td>500만 개</td><td>500만 개</td></tr><tr><td>자동 삭제 기준</td><td>해당 없음</td><td>마지막 접근 후 15일 경과</td><td>-</td></tr><tr><td>데이터 보유 기간</td><td>계정 만료 후 6개월(180일)</td><td>해당 없음</td><td>계정 만료 후 1개월</td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<table data-header-hidden><thead><tr><th width="158"></th><th width="206"></th><th width="196"></th><th width="199"></th></tr></thead><tbody><tr><td>구분</td><td><code>/home01</code></td><td><code>/scratch</code></td><td><code>/appsdata</code></td></tr><tr><td>권장 용도</td><td>사용자 기본 디렉터리</td><td>AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td>전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td>주요 활용</td><td>사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td>학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td>대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td>용량 한도</td><td>64 GB (user)</td><td>80 TB (group)</td><td>20 TB (group)</td></tr><tr><td>그룹별 파일 수 한도</td><td>50만 개</td><td>500만 개</td><td>500만 개</td></tr><tr><td>자동 삭제 기준</td><td>해당 없음</td><td>마지막 접근 후 15일 경과</td><td>-</td></tr><tr><td>데이터 보유 기간</td><td>계정 만료 후 6개월(180일)</td><td>해당 없음</td><td>계정 만료 후 1개월</td></tr></tbody></table>
 
 할당량은 그룹 구성원이 공동으로 사용하는 한도입니다. 용량 또는 파일 수 중 하나라도 한도에 도달하면 파일 생성이나 데이터 저장이 제한됩니다.\
 \* 추가 쿼터 요구사항에 대해서는 별도의  요금 정책에 따라 사용량 단위로 과금 됩니다.
 
 #### 7) 작업별 사용 가이드
 
-* **AI 작업:** `/scratch` 사용을 우선 권장합니다. 학습 데이터를 반복적으로 읽거나 다수 GPU가 동시에 입출력하는 작업에 맞춰 활용합니다.
-* **전통 HPC 작업:** `/appsdata` 사용을 우선 권장합니다. 대용량 데이터를 순차적으로 읽고 쓰는 시뮬레이션과 계산 작업에 활용합니다.
+* **AI 작업:** `/scratch` 사용을 권장합니다. 학습 데이터를 반복적으로 읽거나 다수 GPU가 동시에 입출력하는 작업에 맞춰 활용합니다.
+* **전통 HPC 작업:** `/appsdata` 사용을 권장합니다. 대용량 데이터를 순차적으로 읽고 쓰는 시뮬레이션과 계산 작업에 활용합니다.
 
 위 구분은 권장 용도이며, 실제 성능은 파일 크기, 접근 방식, 데이터 배치 및 시스템 부하에 따라 달라집니다. 작은 파일을 과도하게 생성하지 않도록 하고, 가능한 경우 데이터를 적절한 크기의 파일로 묶어 사용합니다.
 
