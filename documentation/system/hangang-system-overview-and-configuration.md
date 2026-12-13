@@ -60,15 +60,7 @@ Primary side는 Facility water와 CDU, Secondary side는 CDU와 Compute 장비 �
 
 `/home01`과 `/apps`는 HDD 기반으로 구성되며, `/appsdata`와 `/scratch`는 Flash와 HDD 계층을 함께 제공합니다. 파일시스템별 데이터 용량과 OST 구성은 다음과 같습니다.
 
-| 항목          | /home01  | /apps    | /appsdata | /scratch   |
-| ----------- | -------- | -------- | --------- | ---------- |
-| 파일시스템 이름    | home     | apps     | appsdata  | scratch    |
-| 전체 데이터 용량   | 5.67 PiB | 5.67 PiB | 88.30 PiB | 107.30 PiB |
-| Flash 용량    | —        | —        | 8.94 PiB  | 10.94 PiB  |
-| HDD 용량      | 5.67 PiB | 5.67 PiB | 79.35 PiB | 96.36 PiB  |
-| 전체 OST 수    | 8        | 8        | 224       | 408        |
-| Flash OST 수 | 0        | 0        | 112       | 272        |
-| HDD OST 수   | 8        | 8        | 112       | 136        |
+<table data-header-hidden data-search="false"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>항목</td><td>/home01</td><td>/apps</td><td>/appsdata</td><td>/scratch</td></tr><tr><td>파일시스템 이름</td><td>home</td><td>apps</td><td>appsdata</td><td>scratch</td></tr><tr><td>전체 데이터 용량</td><td>5.67 PiB</td><td>5.67 PiB</td><td>88.30 PiB</td><td>107.30 PiB</td></tr><tr><td>Flash 용량</td><td>—</td><td>—</td><td>8.94 PiB</td><td>10.94 PiB</td></tr><tr><td>HDD 용량</td><td>5.67 PiB</td><td>5.67 PiB</td><td>79.35 PiB</td><td>96.36 PiB</td></tr><tr><td>전체 OST 수</td><td>8</td><td>8</td><td>224</td><td>408</td></tr><tr><td>Flash OST 수</td><td>0</td><td>0</td><td>112</td><td>272</td></tr><tr><td>HDD OST 수</td><td>8</td><td>8</td><td>112</td><td>136</td></tr></tbody></table>
 
 용량은 구성 사양 기준이며, 반올림으로 인해 세부 용량의 합과 전체 용량에 차이가 있을 수 있습니다. PiB와 TiB는 각각 2⁵⁰바이트와 2⁴⁰바이트를 의미합니다.
 
@@ -123,7 +115,7 @@ lfs pool_list scratch.disk
 
 한강 시스템은 작업 특성에 따라 `/scratch`와 `/appsdata`를 구분하여 사용합니다. 두 파일시스템 모두 Flash와 HDD 계층을 제공하며, 각 용도에 맞는 데이터 배치 정책을 적용합니다.
 
-<table data-header-hidden><thead><tr><th width="158"></th><th width="206"></th><th width="196"></th><th width="199"></th></tr></thead><tbody><tr><td>구분</td><td><code>/home01</code></td><td><code>/scratch</code></td><td><code>/appsdata</code></td></tr><tr><td>권장 용도</td><td>사용자 기본 디렉터리</td><td>AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td>전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td>주요 활용</td><td>사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td>학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td>대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td>용량 한도</td><td>64 GB (user)</td><td>80 TB (group)</td><td>20 TB (group)</td></tr><tr><td>그룹별 파일 수 한도</td><td>50만 개</td><td>500만 개</td><td>500만 개</td></tr><tr><td>자동 삭제 기준</td><td>해당 없음</td><td>마지막 접근 후 15일 경과</td><td>-</td></tr><tr><td>데이터 보유 기간</td><td>계정 만료 후 6개월(180일)</td><td>해당 없음</td><td>계정 만료 후 1개월</td></tr></tbody></table>
+<table data-header-hidden data-search="false"><thead><tr><th width="158"></th><th width="206"></th><th width="196"></th><th width="199"></th></tr></thead><tbody><tr><td>구분</td><td><code>/home01</code></td><td><code>/scratch</code></td><td><code>/appsdata</code></td></tr><tr><td>권장 용도</td><td>사용자 기본 디렉터리</td><td>AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td>전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td>주요 활용</td><td>사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td>학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td>대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td>용량 한도</td><td>64 GB (user)</td><td>80 TB (group)</td><td>20 TB (group)</td></tr><tr><td>그룹별 파일 수 한도</td><td>50만 개</td><td>500만 개</td><td>500만 개</td></tr><tr><td>자동 삭제 기준</td><td>해당 없음</td><td>마지막 접근 후 15일 경과</td><td>-</td></tr><tr><td>데이터 보유 기간</td><td>계정 만료 후 6개월(180일)</td><td>해당 없음</td><td>계정 만료 후 1개월</td></tr></tbody></table>
 
 할당량은 그룹 구성원이 공동으로 사용하는 한도입니다. 용량 또는 파일 수 중 하나라도 한도에 도달하면 파일 생성이나 데이터 저장이 제한됩니다.\
 \* 추가 쿼터 요구사항에 대해서는 별도의  요금 정책에 따라 사용량 단위로 과금 됩니다.
