@@ -54,24 +54,24 @@ Primary side는 Facility water와 CDU, Secondary side는 CDU와 Compute 장비 �
 
 한강 시스템은 고성능 스토리지 HPE Cray CS-E2000에 Lustre 병렬 파일시스템을 적용하여 HPC 시뮬레이션과 AI 학습·추론 작업을 모두 지원합니다. Flash와 HDD를 결합한 계층형(Tiered) 스토리지와 분산 메타데이터 구조를 통해, HPC의 대규모 병렬 입출력뿐 아니라 AI 환경에서 요구되는 작은 데이터 단위의 무작위 접근(Small Random Access)과 다수 파일의 동시 접근을 지원합니다.
 
+<figure><img src="../.gitbook/assets/image (18).png" alt=""><figcaption></figcaption></figure>
+
 #### 1) Lustre 병렬 파일시스템 구성
 
-한강 시스템은 `/home01`, `/apps`, `/appsdata`, `/scratch`  4개의  병렬 파일시스템을 제공합니다. 전체 데이터 용량은 약 206.94 PiB이며, 총 648개의 OST(Object Storage Target)로 구성됩니다.
+한강 시스템은 `/home01`, `/apps`, `/scratch`, `/appsdata`  4개의  병렬 파일시스템을 제공합니다. 전체 데이터 용량은 약 206.94 PiB이며, 총 648개의 OST(Object Storage Target)로 구성됩니다.
 
-`/home01`과 `/apps`는 HDD 기반으로 구성되며, `/appsdata`와 `/scratch`는 Flash와 HDD 계층을 함께 제공합니다. 파일시스템별 데이터 용량과 OST 구성은 다음과 같습니다.
+`/home01`과 `/apps`는 HDD 기반으로 구성되며, `/scratch와 /appsdata`와 는 Flash와 HDD 계층형으로 구성되며 파일의 속성에 따라 자동으로 데이터를 이동합니다. 파일시스템별 데이터 용량과 OST 구성은 다음과 같습니다.
 
-<table data-header-hidden data-search="false"><thead><tr><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td>항목</td><td>/home01</td><td>/apps</td><td>/appsdata</td><td>/scratch</td></tr><tr><td>파일시스템 이름</td><td>home</td><td>apps</td><td>appsdata</td><td>scratch</td></tr><tr><td>전체 데이터 용량</td><td>5.67 PiB</td><td>5.67 PiB</td><td>88.30 PiB</td><td>107.30 PiB</td></tr><tr><td>Flash 용량</td><td>—</td><td>—</td><td>8.94 PiB</td><td>10.94 PiB</td></tr><tr><td>HDD 용량</td><td>5.67 PiB</td><td>5.67 PiB</td><td>79.35 PiB</td><td>96.36 PiB</td></tr><tr><td>전체 OST 수</td><td>8</td><td>8</td><td>224</td><td>408</td></tr><tr><td>Flash OST 수</td><td>0</td><td>0</td><td>112</td><td>272</td></tr><tr><td>HDD OST 수</td><td>8</td><td>8</td><td>112</td><td>136</td></tr></tbody></table>
+<table data-header-hidden data-search="false"><thead><tr><th align="center"></th><th align="center"></th><th align="center"></th><th align="center"></th><th align="center"></th></tr></thead><tbody><tr><td align="center">파일시스템 </td><td align="center">/home01</td><td align="center">/apps</td><td align="center">/scratch</td><td align="center">/appsdata</td></tr><tr><td align="center">전체 데이터 용량</td><td align="center">5.6 PiB</td><td align="center">5.6 PiB</td><td align="center">107.3 PiB</td><td align="center">88.3 PiB</td></tr><tr><td align="center">Flash 용량</td><td align="center">-</td><td align="center">-</td><td align="center">10.9 PiB</td><td align="center">8.94PiB</td></tr><tr><td align="center">HDD 용량</td><td align="center">5.6 PiB</td><td align="center">5.6 PiB</td><td align="center">96.3 PiB</td><td align="center">79.3 PiB</td></tr><tr><td align="center">전체 OST 수</td><td align="center">8</td><td align="center">8</td><td align="center">408</td><td align="center">224</td></tr><tr><td align="center">Flash OST 수</td><td align="center">0</td><td align="center">0</td><td align="center">272</td><td align="center">112</td></tr><tr><td align="center">HDD OST 수</td><td align="center">8</td><td align="center">8</td><td align="center">136</td><td align="center">112</td></tr></tbody></table>
 
-용량은 구성 사양 기준이며, 반올림으로 인해 세부 용량의 합과 전체 용량에 차이가 있을 수 있습니다. PiB와 TiB는 각각 2⁵⁰바이트와 2⁴⁰바이트를 의미합니다.
+용량은 구성 사양 기준이며, 반올림으로 인해 세부 용량의 합과 전체 용량에 차이가 있을 수 있습니다.\
+&#x20;PiB와 TiB는 각각 2⁵⁰바이트와 2⁴⁰바이트를 의미합니다.
 
 #### 2) 스토리지 서버 및 고가용성 구성
 
 메타데이터 처리는 MDS/MGS 노드가 담당하고, 파일 데이터 입출력은 OSS(Object Storage Server) 노드가 담당합니다. 전체 파일시스템은 MDS/MGS 28대와 OSS 196대로 구성되며, 각각 HA Pair를 구성합니다.
 
-| 항목         | /home01 | /apps | /appsdata | /scratch |
-| ---------- | ------- | ----- | --------- | -------- |
-| MDS/MGS 노드 | 2       | 2     | 12        | 12       |
-| OSS 노드     | 2       | 2     | 56        | 136      |
+<table data-header-hidden><thead><tr><th align="center" valign="middle"></th><th align="center" valign="middle"></th><th align="center"></th><th align="center"></th><th align="center"></th></tr></thead><tbody><tr><td align="center" valign="middle">항목</td><td align="center" valign="middle">/home01</td><td align="center">/apps</td><td align="center">/scratch</td><td align="center">/appsdata</td></tr><tr><td align="center" valign="middle">MDS/MGS 노드</td><td align="center" valign="middle">2</td><td align="center">2</td><td align="center">12</td><td align="center">12</td></tr><tr><td align="center" valign="middle">OSS 노드</td><td align="center" valign="middle">2</td><td align="center">2</td><td align="center">136</td><td align="center">56</td></tr></tbody></table>
 
 `/scratch`는 OSS 136대가 노드당 3개의 OST를 담당하여 총 408개의 OST를 제공합니다. 이 중 Flash OST는 272개, HDD OST는 136개입니다.
 
@@ -79,14 +79,14 @@ Primary side는 Facility water와 CDU, Secondary side는 CDU와 Compute 장비 �
 
 파일과 디렉터리의 메타데이터를 저장하는 MDT(Metadata Target)는 전체 56개이며, MDU 14개에 MDU당 4개씩 구성됩니다.
 
-| 항목         | /home01        | /apps          | /appsdata       | /scratch        |
-| ---------- | -------------- | -------------- | --------------- | --------------- |
-| MDU 수      | 1              | 1              | 6               | 6               |
-| MDT 수      | 4              | 4              | 24              | 24              |
-| MDT 전체 용량  | 70.18 TiB      | 70.18 TiB      | 421.10 TiB      | 421.10 TiB      |
-| 전체 inode 수 | 17,177,164,320 | 17,177,164,320 | 103,062,985,920 | 103,062,985,920 |
+| 항목         |  /home01  |   /apps   |  /scratch  |  /appsdata |
+| ---------- | :-------: | :-------: | :--------: | :--------: |
+| MDU 수      |     1     |     1     |      6     |      6     |
+| MDT 수      |     4     |     4     |     24     |     24     |
+| MDT 전체 용량  | 70.18 TiB | 70.18 TiB | 421.10 TiB | 421.10 TiB |
+| 전체 inode 수 |  약 170억 개 |  약 170억 개 | 약 1,000억 개 |   1,000억 개 |
 
-MDT당 용량은 약 17.55 TiB이며, MDT당 inode 수는 4,294,291,080개입니다. 전체(/scratch+/appsdata) inode 수는 240,480,300,480개입니다. 메타데이터 용량은 앞서 제시한 데이터 용량과 구분합니다.
+MDT당 용량은 약 17.55 TiB이며, MDT당 inode 수는 42억 개입니다. 전체(/scratch+/appsdata) inode 수는 약 2,000억 개이며, 메타데이터 용량은 데이터 용량과 구분됩니다.
 
 #### 4) Lustre Pool 구성
 
@@ -94,10 +94,10 @@ MDT당 용량은 약 17.55 TiB이며, MDT당 inode 수는 4,294,291,080개입니
 
 `/scratch, /appsdata`의 Pool은 다음과 같습니다.
 
-| Pool 이름          | 구분       |
-| ---------------- | -------- |
+|      Pool 이름     |    구분    |
+| :--------------: | :------: |
 | `appsdata.flash` | Flash 계층 |
-| `appsdata.disk`  | HDD 계층   |
+|  `appsdata.disk` |  HDD 계층  |
 
 #### 5) Pool 구성 확인
 
@@ -115,7 +115,7 @@ lfs pool_list scratch.disk
 
 한강 시스템은 작업 특성에 따라 `/scratch`와 `/appsdata`를 구분하여 사용합니다. 두 파일시스템 모두 Flash와 HDD 계층을 제공하며, 각 용도에 맞는 데이터 배치 정책을 적용합니다.
 
-<table data-header-hidden data-search="false"><thead><tr><th width="158"></th><th width="206"></th><th width="196"></th><th width="199"></th></tr></thead><tbody><tr><td>구분</td><td><code>/home01</code></td><td><code>/scratch</code></td><td><code>/appsdata</code></td></tr><tr><td>권장 용도</td><td>사용자 기본 디렉터리</td><td>AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td>전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td>주요 활용</td><td>사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td>학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td>대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td>용량 한도</td><td>64 GB (user)</td><td>80 TB (group)</td><td>20 TB (group)</td></tr><tr><td>그룹별 파일 수 한도</td><td>50만 개</td><td>500만 개</td><td>500만 개</td></tr><tr><td>자동 삭제 기준</td><td>해당 없음</td><td>마지막 접근 후 15일 경과</td><td>-</td></tr><tr><td>데이터 보유 기간</td><td>계정 만료 후 6개월(180일)</td><td>해당 없음</td><td>계정 만료 후 1개월</td></tr></tbody></table>
+<table data-header-hidden data-search="false"><thead><tr><th width="158" align="center"></th><th width="206" align="center"></th><th width="196" align="center"></th><th width="199" align="center"></th></tr></thead><tbody><tr><td align="center">구분</td><td align="center"><code>/home01</code></td><td align="center"><code>/scratch</code></td><td align="center"><code>/appsdata</code></td></tr><tr><td align="center">권장 용도</td><td align="center">사용자 기본 디렉터리</td><td align="center">AI 기반 응용 프로그램 및 데이터 입출력이 집중되는 작업</td><td align="center">전통적인 HPC 시뮬레이션 및 대용량 데이터 처리 작업</td></tr><tr><td align="center">주요 활용</td><td align="center">사용자의 기본환경 설정 및 코드 컴파일, 작업제출</td><td align="center">학습 데이터의 반복 읽기, 전처리, 학습 중 체크포인트 저장</td><td align="center">대용량 입력 데이터의 순차 읽기, 계산 결과 저장</td></tr><tr><td align="center">용량 한도</td><td align="center">64 GB (user)</td><td align="center">80 TB (group)</td><td align="center">20 TB (group)</td></tr><tr><td align="center">그룹별 파일 수 한도</td><td align="center">50만 개</td><td align="center">500만 개</td><td align="center">500만 개</td></tr><tr><td align="center">자동 삭제 기준</td><td align="center">해당 없음</td><td align="center">마지막 접근 후 15일 경과</td><td align="center">해당 없음</td></tr><tr><td align="center">데이터 보유 기간</td><td align="center">계정 만료 후 6개월 (180일)</td><td align="center">해당 없음</td><td align="center">계정 만료 후 1개월</td></tr></tbody></table>
 
 할당량은 그룹 구성원이 공동으로 사용하는 한도입니다. 용량 또는 파일 수 중 하나라도 한도에 도달하면 파일 생성이나 데이터 저장이 제한됩니다.\
 \* 추가 쿼터 요구사항에 대해서는 별도의  요금 정책에 따라 사용량 단위로 과금 됩니다.
@@ -149,10 +149,10 @@ lfs pool_list scratch.disk
 **증설 사용료** \
 추가 쿼터는 용량 100 TB, 파일 수 100만 개를 각각 1단위로 하며, 할당받은 쿼터를 기준으로 과금합니다(실사용량과 무관). /scratch는 단위당 610원/시간입니다. /appsdata는 퍼지 없이 데이터를 계속 보존하므로 단위당 1,220원/시간 입니다. 예를 들어 /scratch에 용량 100 TB와 파일 수 100만 개를 함께 증설하면 610원 + 610원 = 1,220원/시간입니다.
 
-| 구분        | 증설 단위                    | 시간당    | 1일      | 6개월                   | 1년                      |
-| --------- | ------------------------ | ------ | ------- | --------------------- | ----------------------- |
-| /scratch  | 용량 100 TB 또는 파일 수 100만 개 | 610원   | 14,640원 | 2,671,800원 (2.67 SRU) | 5,343,600원 (5.34 SRU)   |
-| /appsdata | 용량 100 TB 또는 파일 수 100만 개 | 1,220원 | 29,280원 | 5,343,600원 (5.34 SRU) | 10,687,200원 (10.69 SRU) |
+| 구분        |                증설 단위                |   시간당  |    1일   |          6개월          |            1년           |
+| --------- | :---------------------------------: | :----: | :-----: | :-------------------: | :---------------------: |
+| /scratch  | <p>용량 100 TB <br>또는 파일 수 100만 개</p> |  610원  | 14,640원 | 2,671,800원 (2.67 SRU) |  5,343,600원 (5.34 SRU)  |
+| /appsdata | <p>용량 100 TB <br>또는 파일 수 100만 개</p> | 1,220원 | 29,280원 | 5,343,600원 (5.34 SRU) | 10,687,200원 (10.69 SRU) |
 
 **증설 한도와 신청 제한**\
 그룹당 최대 추가 증설량은 /scratch 500 TB·1,000만 개, /appsdata 200 TB·500만 개입니다. 파일시스템 전체 사용률이 용량 70% 또는 파일 수 50%를 넘으면 해당 파일시스템의 증설 신청을 받지 않습니다.
