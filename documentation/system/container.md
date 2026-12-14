@@ -588,11 +588,11 @@ salloc: Nodes node0001 are ready for job
 $ 
 
 # tar 이미지 파일로부터 변환하기 
-$ module load apptainer/1.4.5
+$ module load apptainer/1.6.0
 $ apptainer build pytorch-deepspeed-aarch64.sif docker-archive://pytorch-deepspeed-aarch64.tar
 
 ## Docker Hub 또는 myhub에서 이미지 가져오기
-$ module load apptainer/1.4.5
+$ module load apptainer/1.6.0
 $ apptainer pull pytorch-deepspeed-aarch64.sif docker://myhub.ksc.re.kr/[프로젝트명]/pytorch:deepspeed-aarch64
 ```
 
@@ -662,7 +662,7 @@ $ enroot start pytorch-deepspeed-aarch64.sqsh uname -m
 aarch64
 
 ## Apptainer
-$ module load apptainer/1.4.5
+$ module load apptainer/1.6.0
 $ apptainer inspect --labels pytorch-deepspeed-aarch64.sif | grep build-arch
 org.label-schema.build-arch: amd64   
 </code></pre>
@@ -720,7 +720,7 @@ $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus
 --exclusive --time=01:00:00
 $ export IMAGE="/apps/common/kisti-container/images/pytorch-25.03-py3-aarch64.sif"
 $ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
-$ module load apptainer/1.4.5
+$ module load apptainer/1.6.0
 $ apptainer exec --nv "$IMAGE" python3 "$PROGRAM"
 GPU_SMOKE_PASS host=node0001 gpu=NVIDIA GH200 120GB shape=(2048, 2048) mean=0.039116
 </code></pre>
@@ -797,7 +797,7 @@ export IMAGE="/apps/common/kisti-container/images/pytorch-25.03-py3-aarch64.sif"
 export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 
 module purge
-module load apptainer/1.4.5
+module load apptainer/1.6.0
 srun --mpi=none \
   /apps/common/kisti-container/bin/kisti-container \
     --runtime apptainer \
@@ -1012,7 +1012,7 @@ OMB="/opt/omb/cray-mpich/7.5.2/pt2pt"
 module purge
 module load cray-mpich/9.0.1
 module load libfabric/2.3.1
-module load apptainer/1.4.5
+module load apptainer/1.6.0
 
 echo "===== [CrayMPI] GH200 OMB APPTAINER LATENCY ====="
 srun \
@@ -1037,7 +1037,7 @@ OMB="/opt/omb/openmpi/7.5.2/pt2pt"
 module purge
 module load openmpi/5.0.10
 module load libfabric/2.3.1
-module load apptainer/1.4.5
+module load apptainer/1.6.0
 
 echo "===== [OpenMPI] GH200 OMB APPTAINER LATENCY ====="
 srun \
