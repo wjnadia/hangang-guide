@@ -219,14 +219,14 @@ KC=/apps/common/kisti-container/bin/kisti-container
 IMAGE=/apps/common/kisti-container/images/pytorch-25.03-py3-aarch64.sif
 
 module purge
-module load aws-ofi-nccl/1.20.0 libfabric/2.3.1 singularity/4.5.0
+module load aws-ofi-nccl/1.20.0 libfabric/2.3.1 apptainer/1.6.0
 
 export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
 export MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000))
 
 srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
      --gpu-bind=none --gres-flags=allow-task-sharing \
-  "$KC" --runtime singularity --workload generic --mpi none --nccl ofi "$IMAGE" \
+  "$KC" --runtime apptainer --workload generic --mpi none --nccl ofi "$IMAGE" \
     torchrun \
       --nnodes="$SLURM_JOB_NUM_NODES" \
       --nproc-per-node=4 \
