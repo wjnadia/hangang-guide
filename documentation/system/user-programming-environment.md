@@ -328,6 +328,7 @@ GPU 노드에서는 NVIDIA HPC SDK(`nvidia` 모듈) 버전과 CUDA(`cuda` 모듈
 $ module purge
 $ module load PrgEnv-nvidia
 $ module load craype-arm-grace
+$ module load cuda
 $ module load cuda cray-pmi
 $ module load craype-accel-nvidia90
 ```
