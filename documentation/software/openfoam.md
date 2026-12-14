@@ -102,6 +102,7 @@ $ ./Allwmake -j $(nproc) > build.log
 #SBATCH --job-name=openfoam_cpu
 #SBATCH --partition=normal_cpu
 #SBATCH --nodes=2
+#SBATCH --exclusive
 #SBATCH --ntasks-per-node=256       # CPU 파티션: 노드의 전체 코어 사용 권장
 #SBATCH --hint=nomultithread
 #SBATCH --time=01:00:00
@@ -254,6 +255,7 @@ $ ./Allwmake -j $(nproc) > build.log
 #SBATCH --job-name=openfoam_gh200
 #SBATCH --partition=normal
 #SBATCH --nodes=2
+#SBATCH --exclusive
 #SBATCH --ntasks-per-node=256       # 288코어 전체보다 256코어(소켓당 64코어) 사용 권장
 #SBATCH --hint=nomultithread
 #SBATCH --time=01:00:00
