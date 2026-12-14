@@ -15,7 +15,9 @@ hidden: true
 
 ## 나. 사용 정책
 
-* 한 사용자 아이디 당 최대 40개 CPU 코어로 프로그램 실행 가능합니다.
+*   한 사용자 아이디 당 최대 40개 CPU 코어로 프로그램 실행 가능합니다.
+
+    ※ 라이선스 정책이 변경될 수 있습니다.
 * 한정된 라이선스를 슈퍼컴 사용자들이 함께 사용하므로, 사용정책 기준을 초과하여 사용할 경우 해당 작업은 관리자가 강제 종료 합니다.
 * 로그인 노드의 과부하 방지를 위해 로그인 노드에서의 pre/post 작업은 허가하지 않습니다.
 
@@ -47,17 +49,9 @@ $module load fluent/2026
 
 * 장시간의 계산 작업은 스케쥴러를 이용하여 작업을 제출해야 합니다.
 
-### 1. Fluent input(journal) file 예제
+### 1. 스케쥴러 작업 스크립트 파일 작성
 
-
-
-### 2. 스케쥴러 작업 스크립트 파일 작성
-
-6호기 한강 시스템에서는 로그인 노드에서 Slurm 이라는 스케쥴러를 사용하여 작업을 제출해야 합니다. 6호기 시스템에서 Slurm을 사용하는 예제 파일들이 아래의 경로에 존재하므로 사용자 작업용 파일을 만들때 이를 참고 바랍니다.
-
-* 예제 파일
-  * /apps/commercial/test\_samples/ANSYS/fluent.sh(단일노드에서 수행) -> 수정 해야함
-  * /apps/commercial/test\_smaples/ANSYS/fluent.sh(멀티노드에서 수행) -> 수정 해야함
+6호기 한강 시스템에서는 로그인 노드에서 Slurm 이라는 스케쥴러를 사용하여 작업을 제출해야 합니다.&#x20;
 
 ※ 아래는 한강 시스템에서의 작업 제출 예제입니다. (단일노드에서 수행)
 
@@ -72,7 +66,7 @@ $module load fluent/2026
 #SBATCH --cpus-per-task=1
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --comment="field=mae;appl=ansys"
+#SBATCH --comment="field=분야;appl=ansys"
 
 module purge
 module load fluent/2026_R1
@@ -111,7 +105,7 @@ fluent 3ddp -t${TOTAL_CPUS} \
 #SBATCH --cpus-per-task=1
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --comment="field=mae;appl=ansys"
+#SBATCH --comment="field=분야;appl=ansys"
 
 module purge
 module load fluent/2026_R1
@@ -151,7 +145,7 @@ fluent 3ddp -t${TOTAL_CPUS} \
 #SBATCH --gres=gpu:nvidia_gh200_120gb:4
 #SBATCH --exclusive
 #SBATCH --output=slurm-%j.out
-#SBATCH --comment="field=mae;appl=ansys"
+#SBATCH --comment="field=분야;appl=ansys"
 
 module purge
 module load fluent/2026_R1
@@ -176,7 +170,8 @@ fluent 3ddp -t${TOTAL_CPUS} \
 ```
 
 * 위에서 내용을 사용자가 적절히 수정해야 합니다.
-* \--comment="field=mae;appl=fluent" 옵션을 사용해야 합니다.
+* \--comment="field=분야;appl=fluent" 옵션을 사용해야 합니다.
+* fluent 명령어 부분에서 -license=hcp\_ultimate 옵션을 사용해야합니다.
 * gpu 사용시 노드당 할당 받을 gpu 개수만큼 ntasks-per-node에 설정해야 합니다.
 * 멀티노드 작업시 --exclusive 옵션을 사용해야 합니다.
 * 작업 제출은 스크래치 디렉토리에서만 가능합니다.
