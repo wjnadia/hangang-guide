@@ -33,8 +33,8 @@ hidden: true
 
 * 한강 시스템에서는 로그인 노드에서 Slurm 이라는 스케줄러를 사용하여 작업을 제출해야 합니다.
 * Q-Chem을 이용하기 위해서는 특별한 환경 설정 없이 스케줄러 스크립트 파일 내 환경 설정 변수를 이용합니다.
-* 예제파일 경로
-  * ../../../예제.sh ->수정
+
+
 
 ※아래는 한강 시스템에서의 작업 제출 예제입니다. (단일노드에서 수행)
 
@@ -48,7 +48,7 @@ hidden: true
 #SBATCH --cpus-per-task=1
 #SBATCH --exclusive
 #SBATCH --time=05:00:00
-#SBATCH --comment="field=chem;appl=q-chem"
+#SBATCH --comment="field=분야;appl=q-chem"
 
 cd $SLURM_SUBMIT_DIR
 
@@ -88,7 +88,7 @@ qchem -mpi -np "$TOTAL_CPUS" ${INP} ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.out
 #SBATCH --cpus-per-task=1
 #SBATCH --exclusive
 #SBATCH --time=05:00:00
-#SBATCH --comment="field=chem;appl=q-chem"
+#SBATCH --comment="field=분야;appl=q-chem"
 
 cd $SLURM_SUBMIT_DIR
 
@@ -127,8 +127,9 @@ echo "Total CPUs : $TOTAL_CPUS"
 qchem -mpi -np "$TOTAL_CPUS" ${INP} ${SLURM_JOB_NAME}_${SLURM_JOB_ID}.out
 ```
 
-* \--comment 종류 : "field=chem;appl=q-chem" 설정합니다. (없을 경우 작업이 제출되지 않습니다.)
+* \--comment 종류 : "field={분야};appl=q-chem" 설정합니다. (없을 경우 작업이 제출되지 않습니다.)
 * \--partition 종류 : cpu 노드의 작업을 하는 경우 nomal\_cpu를 사용합니다.
+* 작업 제출 전 "lic\_check" 명령을 실행하여 라이선스 상태를 확인 후 작업을 제출하시기 바랍니다.
 * 각 사용자별 홈 디렉터리 disk quota 제한이 설정되어 있으므로, 스크래치 디렉터리에서 작업 수행을 권장합니다. 특히 작업별 디렉토리를 따로 만들어 사용할것을 권장합니다.
 * 사용자별 스크래치 디렉터리는 /scratch/${USER} 입니다.
 * mpi rank가 256을 초과하는 작업의 경우 불가능합니다.
@@ -158,6 +159,3 @@ $squeue (또는 squeue -u $USER)
 $scancel 123456789
 ```
 
-## 라. 테스트 환경
-
-* 기타 예제 파일들은 ...../samples 경로에 있습니다.
