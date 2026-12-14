@@ -41,7 +41,7 @@ $module load gaussian/g16.c02
 #SBATCH --cpus-per-task=256
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --comment="field=che;appl=gaussian"
+#SBATCH --comment="field=분야;appl=gaussian"
 
 module purge
 module load gaussian/g16.c02
@@ -80,7 +80,7 @@ exit $RC
 #SBATCH --cpus-per-task=256
 #SBATCH --time=05:00:00
 #SBATCH --output=slurm-%j.out
-#SBATCH --comment="field=che;appl=gaussian"
+#SBATCH --comment="field=분야;appl=gaussian"
 
 module purge
 module load gaussian/g16.c02
@@ -108,12 +108,7 @@ exit $RC
 ```
 
 * 한강 시스템에서는 로그인 노드에서 Slurm 스케쥴러를 사용하여 작업을 제출해야 합니다.
-* 한강 시스템에서 Slurm을 사용하는 예제 파일들이 아래의 경로에 존재하므로 사용자 작업용 파일을 만들때 이를 참고바랍니다.
-
-아래 예제는 한강 시스템에서의 가우시안16에 대한 예제입니다.
-
-* 파일 위치 : ..../g16.sh ->수정
-* \--comment="field=chem;appl=gaussian" 옵션이 없는 경우 작업이 제출되지 않습니다.
+* \--comment="field={분야};appl=gaussian" 옵션이 없는 경우 작업이 제출되지 않습니다.
 * GAUSS\_PDEF 변수는 %NProcShared 옵션과 동일하며, 입력파일에 %NProcShared 값이 있을 경우 해당 값이 적용됩니다.
   * 이 때 GAUSS\_PDEF 또는 %NProcShared의 옵션의 값이 hangang 계산노드 256코어가 장착되어져 있기 때문에 계산노드에 맞게 기입하여야 안정적인 계산 성능이 발휘됩니다.
 * 작업 제출은 스크래치 디렉토리에서만 가능합니다.
