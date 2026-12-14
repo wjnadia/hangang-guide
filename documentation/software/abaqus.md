@@ -16,7 +16,12 @@ hidden: true
 
 ## 나. 사용 정책
 
-* 사용자별 최대 40개 CPU 코어 수행 가능합니다. 사용자의 작업들의 총 합이 40개 CPU 코어를 넘어가게 되면 해당 작업은 일정 시간 내에 라이선스를 획득하지 못하면 종료됩니다.
+* 사용자별 최대 40개 CPU 코어 수행 가능합니다. 사용자의 작업들의 총 합이 40개 CPU 코어를 넘어가게 되면 해당 작업은 일정 시간 내에 라이선스를 획득하지 못하면 종료됩니다.&#x20;
+
+&#x20;     ※ 라이선스는 정책은 향후 변경될 수 있습니다.
+
+
+
 * 한정된 라이선스를 슈퍼컴 사용자들이 함께 사용하므로, 사용정책 기준을 초과하여 사용할 경우 해당 작업은 관리자가 강제 종료 합니다.
 * 작업 제출 전 "lic\_check" 명령에서 메뉴 선택을 통해 라이선스 상태를 확인 한 다음 작업을 제출하시기 바랍니다.
 * 로그인 노드에서의 Pre/post 작업은 허가하지 않습니다. 다만, VDI를 통해서 일부 pre/post 작업이 가능합니다.
@@ -60,7 +65,7 @@ hidden: true
 #SBATCH --ntasks-per-node=10
 #SBATCH --cpus-per-task=4
 #SBATCH --time=04:00:00
-#SBATCH --comment="field=mae;appl=abaqus"
+#SBATCH --comment="field=분야;appl=abaqus"
 
 module purge
 module load craype-x86-turin
@@ -96,7 +101,7 @@ abaqus j=$input_file cpus=$TOTAL_CORES int verbose=3 threads_per_mpi_process=4
 #SBATCH --ntasks-per-node=8
 #SBATCH --cpus-per-task=8
 #SBATCH --time=04:00:00
-#SBATCH --comment="field=mae;appl=abaqus"
+#SBATCH --comment="field=분야;appl=abaqus"
 
 module purge
 module load craype-x86-turin
@@ -142,8 +147,7 @@ abaqus j=$input_file cpus=$TOTAL_CPUS mp_mode=mpi int verbose=3 threads_per_mpi_
 ```
 
 * 한강 시스템에서는 로그인 노드에서 Slurm 스케쥴러를 사용하여 작업을 제출해야 합니다.
-* 한강 시스템에서 Slurm을 사용하는 예제 파일들이 아래의 경로에 존재하므로 사용자 작업용 파일을 만들때 이를 참고하시기 바랍니다.
-* \--comment="field=mae;appl=abaqus" 옵션이 없는 경우 작업제출이 되지 않습니다.
+* \--comment="field={분야};appl=abaqus" 옵션이 없는 경우 작업제출이 되지 않습니다.
 * 작업 제출은 스크래치 디렉토리에서만 가능합니다.
 * 멀티노드 작업시 --exclusive 옵션을 사용해야 합니다.
 * 사용자별 스크래치 디렉토리는 /scratch/$USER입니다.
