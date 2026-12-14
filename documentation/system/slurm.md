@@ -76,6 +76,7 @@ $ showappl
 module purge
 module load craype-arm-grace
 module load PrgEnv-nvidia
+module load cuda
 module swap nvidia/26.5           # for nvidia 26.5 instead of default version
 module load cuda/13.2_26.5        # for cuda v13.2
 module load craype-accel-nvidia90
