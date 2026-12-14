@@ -246,6 +246,8 @@ module load aws-ofi-nccl/1.20.0
 module load libfabric/2.3.1
 module load enroot/4.2.0
 
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
+
 USER=`id -un`
 export CACHE_ROOT=/scratch/$USER/.cache/job-$SLURM_JOB_ID
 mkdir -p $CACHE_ROOT
@@ -763,7 +765,7 @@ $ kisti-container --help
 
 #### **2) 주요 옵션**
 
-<table data-search="false"><thead><tr><th width="178.07244873046875">옵션</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>--runtime</code></td><td> <code>pyxis,enroot,apptainer, singularity</code></td><td>컨테이너 런타임<br>(Default : pyxis)</td></tr><tr><td><code>--workload</code></td><td><code>generic</code>, <code>pytorch-dist*</code></td><td>워크로드 구분 <br>(Default : generic)</td></tr><tr><td><code>--launcher</code></td><td><code>srun-native</code>, <code>torchrun</code></td><td>분산 프로세스 생성 방식** <br>(Default : srun-native)</td></tr><tr><td><code>--local-processes</code></td><td>양의 정수</td><td>노드별 torchrun worker 수</td></tr><tr><td><code>--mpi</code></td><td><code>none</code>, <code>cray</code>, <code>openmpi</code>, <code>auto</code></td><td>MPI 구성 <br>(Default : auto)</td></tr><tr><td><code>--nccl</code></td><td><code>none</code>, <code>native</code>, <code>ofi</code>, <code>auto</code></td><td>NCCL 전송 구성 <br>(Default : none)</td></tr><tr><td><code>--provider</code></td><td>cxi</td><td>MPI/NCCL OFI Provider <br>(Default : cxi)</td></tr><tr><td><code>-B</code>, <code>--bind</code></td><td><code>SRC:DST:MODE</code></td><td>추가 마운트</td></tr><tr><td><code>--env</code></td><td><code>NAME=VALUE</code></td><td>컨테이너에 전달할 환경 변수</td></tr><tr><td><code>--diagnose</code></td><td>값 없음</td><td>rank 0에서 결정된 설정 출력</td></tr><tr><td><code>--debug-nccl</code></td><td>값 없음</td><td>NCCL 디버그 정보 출력</td></tr><tr><td><code>--doctor</code></td><td>값 없음</td><td>GPU, CXI, OFI 라이브러리 사전 점검</td></tr><tr><td><code>--dry-run</code></td><td>값 없음</td><td>실행하지 않고 최종 명령 출력</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="178.07244873046875">옵션</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>--runtime</code></td><td> <code>pyxis,enroot,apptainer</code></td><td>컨테이너 런타임<br>(Default : pyxis)</td></tr><tr><td><code>--workload</code></td><td><code>generic</code>, <code>pytorch-dist*</code></td><td>워크로드 구분 <br>(Default : generic)</td></tr><tr><td><code>--launcher</code></td><td><code>srun-native</code>, <code>torchrun</code></td><td>분산 프로세스 생성 방식** <br>(Default : srun-native)</td></tr><tr><td><code>--local-processes</code></td><td>양의 정수</td><td>노드별 torchrun worker 수</td></tr><tr><td><code>--mpi</code></td><td><code>none</code>, <code>cray</code>, <code>openmpi</code>, <code>auto</code></td><td>MPI 구성 <br>(Default : auto)</td></tr><tr><td><code>--nccl</code></td><td><code>none</code>, <code>native</code>, <code>ofi</code>, <code>auto</code></td><td>NCCL 전송 구성 <br>(Default : none)</td></tr><tr><td><code>--provider</code></td><td>cxi</td><td>MPI/NCCL OFI Provider <br>(Default : cxi)</td></tr><tr><td><code>-B</code>, <code>--bind</code></td><td><code>SRC:DST:MODE</code></td><td>추가 마운트</td></tr><tr><td><code>--env</code></td><td><code>NAME=VALUE</code></td><td>컨테이너에 전달할 환경 변수</td></tr><tr><td><code>--diagnose</code></td><td>값 없음</td><td>rank 0에서 결정된 설정 출력</td></tr><tr><td><code>--debug-nccl</code></td><td>값 없음</td><td>NCCL 디버그 정보 출력</td></tr><tr><td><code>--doctor</code></td><td>값 없음</td><td>GPU, CXI, OFI 라이브러리 사전 점검</td></tr><tr><td><code>--dry-run</code></td><td>값 없음</td><td>실행하지 않고 최종 명령 출력</td></tr></tbody></table>
 
 \***pytorch-dist** : torch.distributed 기반 분산 학습 (DDP, FSDP, DeepSpeed, NeMo/Megatron 등)
 
@@ -1141,6 +1143,8 @@ mkdir -p "$CHECKPOINT_DIR"
 module purge
 module load enroot/4.2.0
 
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
+
 # DDP rendezvous
 export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n1)
 export MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000))
@@ -1192,6 +1196,8 @@ module purge
 module load aws-ofi-nccl/1.20.0
 module load libfabric/2.3.1
 module load enroot/4.2.0
+
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 "$KC" \
   --runtime pyxis --workload pytorch-dist \
@@ -1329,6 +1335,7 @@ export MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000))
 
 #export NCCL_DEBUG=INFO
 #export NCCL_DEBUG_SUBSYS=INIT,NET
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 echo "MASTER=$MASTER_ADDR:$MASTER_PORT NODES=$SLURM_NNODES"
 
@@ -1378,6 +1385,8 @@ module purge
 module load aws-ofi-nccl/1.20.0
 module load libfabric/2.3.1
 module load enroot/4.2.0
+
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 "$KC" \
   --runtime pyxis --workload pytorch-dist \
@@ -1454,6 +1463,7 @@ export MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000))
 
 #export NCCL_DEBUG=INFO
 #export NCCL_DEBUG_SUBSYS=INIT,NET
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 echo "MASTER=$MASTER_ADDR:$MASTER_PORT NODES=$SLURM_NNODES"
 
@@ -1506,6 +1516,8 @@ module purge
 module load aws-ofi-nccl/1.20.0
 module load libfabric/2.3.1
 module load enroot/4.2.0
+
+export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 USER=`id -un`
 export CACHE_ROOT=/scratch/$USER/.cache/job-$SLURM_JOB_ID
