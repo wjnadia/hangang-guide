@@ -727,14 +727,43 @@ $ apptainer exec --nv "$IMAGE" python3 "$PROGRAM"
 GPU_SMOKE_PASS host=node0001 gpu=NVIDIA GH200 120GB shape=(2048, 2048) mean=0.039116
 </code></pre>
 
+<pre class="language-bash"><code class="lang-bash"><strong>## Apptainer 명령어 사용 예시
+</strong>  `exec`는 컨테이너 안에서 지정한 명령을 실행합니다. 
+  대화형 셸이 필요하면 `shell`, 이미지에 정의된 기본 실행 명령을 실행하려면 `run`을 사용합니다. 
+  GPU 이미지에는 `--nv` 옵션을 지정합니다.
+  
+  # 컨테이너 안에서 명령 실행
+  $ apptainer exec --nv "$IMAGE" python3 --version
+
+  # 대화형 셸 실행
+  $ apptainer shell --nv "$IMAGE"
+
+  # 이미지의 기본 실행 명령 실행
+  $ apptainer run --nv "$IMAGE"
+
+  # CPU 이미지에서는 --nv를 생략합니다.
+  $ apptainer exec "$IMAGE" python3 --version
+  
+  # 호스트 디렉터리를 컨테이너 안에 연결하려면 --bind를 사용합니다.
+  $ apptainer exec --nv --bind "$PWD:/work" "$IMAGE" \
+    python3 /work/my_program.py
+  
+  ## 환경 변수 설정
+  # Apptainer 캐시와 임시 파일은 아래와 같이 수정할 수 있습니다. 
+  # APPTAINER_CACHEDIR : 이미지 다운로드 및 캐시 저장 위치
+  # APPTAINER_TMPDIR: 이미지 빌드·변환 중 사용하는 임시 파일 위치
+  $ export APPTAINER_CACHEDIR="/scratch/$USER/apptainer/cache"
+  $ export APPTAINER_TMPDIR="/tmp/apptainer-$USER/tmp"
+  $ mkdir -p "$APPTAINER_CACHEDIR" "$APPTAINER_TMPDIR"
+</code></pre>
+
 {% hint style="info" %}
-&#x20;**Apptainer 참고 자료**
+**Apptainer 참고 자료**
 
 * [Apptainer 공식 사용자 가이드](https://apptainer.org/docs/user/main/introduction.html)
-* [뉴론 Singularity 컨테이너 사용자 지침서](https://docs-ksc.gitbook.io/neuron-user-guide/appendix/appendix-3-how-to-use-singularity-container)&#x20;
-{% endhint %}
 
-{% hint style="info" %}
+
+
 **Podman에서 이미지 실행 방법**
 
 ```
