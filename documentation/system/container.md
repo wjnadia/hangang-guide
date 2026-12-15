@@ -62,7 +62,7 @@ $ cp -a /apps/common/kisti-container/examples/02-gpu-smoke \
 
 ## NGC Pytorch 이미지 파일(.sqsh) 복사하기
 $ mkdir -p /scratch/$USER/kisti-container/images
-cp -a /apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh \
+cp -a /apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh \
   /scratch/$USER/kisti-container/images/
 ```
 
@@ -98,7 +98,7 @@ GPU_SMOKE_PASS host=node0124 gpu=NVIDIA GH200 120GB shape=(2048, 2048) mean=-0.0
 #SBATCH --error=%x-%j.err
 
 ROOT=/scratch/$USER/kisti-container
-IMAGE=$ROOT/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+IMAGE=$ROOT/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 PROGRAM=$ROOT/examples/02-gpu-smoke/gpu_smoke.py
 
 module purge
@@ -137,7 +137,7 @@ $ ls -la .usepodman
 -rw-r--r-- 1 test test 0  3월  3 11:19 .usepodman
 $ exit                # 로그아웃 후 다시 로그인
 
-## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:25.11-py3-deepspeed-0.19.9-aarch64' 이미지 빌드
+## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:25.11-py3-ds0.19.9-aarch64' 이미지 빌드
 # 로그인 노드는 사용자 별 프로세스 수 및 메모리 용량에 제한이 있기 때문에, 디버깅 노드(gdebug01~02,cdebug01~04) 
 # 또는 Slurm 대화형 작업으로 할당 받은 계산 노드에서 이미지 빌드를 권장함
 $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus-per-node=4 \
@@ -152,30 +152,30 @@ $ . /apps/common/podman/podman-init.sh
 $ source /apps/common/podman/podman-init.csh 
 
 # 이미지 빌드 
-$ podman build -t pytorch:25.11-py3-deepspeed-0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
+$ podman build -t pytorch:25.11-py3-ds0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
 STEP 1/2: FROM nvcr.io/nvidia/pytorch:25.11-py3
 Trying to pull nvcr.io/nvidia/pytorch:25.11-py3...
 --[중략]--
 STEP 2/2: RUN pip install --no-cache-dir deepspeed==0.19.9
 --[중략]--
-Successfully tagged localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+Successfully tagged localhost/pytorch:25.11-py3-ds0.19.9-aarch64
 
 $ podman images
 REPOSITORY                                 TAG                     IMAGE ID      CREATED        SIZE
-localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64        deepspeed-aarch64       5e7a4783117b  21 minutes ago 22.1 GB
+localhost/pytorch               25.11-py3-ds0.19.9-aarch64       5e7a4783117b  21 minutes ago 22.1 GB
 
 # Enroot 이미지 파일(.sqsh) 생성(read-only, 계산 노드에서 작업 실행에 적합)
 $ cd /scratch/$USER/kisti-container/examples/07-pytorch-deepspeed
 $ module load enroot/4.2.0
-$ enroot import -o pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh podman://localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ enroot import -o pytorch-25.11-py3-ds0.19.9-aarch64.sqsh podman://localhost/pytorch:25.11-py3-ds0.19.9-aarch64
 [INFO] Fetching image
 --[중략]--
 [INFO] Extracting image content...
 [INFO] Creating squashfs filesystem...
 --[중략]--
 
-$ ls -lh pytorch-deepspeed-aarch64.sqsh
--rw-r--r-- 1 a1234 a1234 11G Nov  6 13:42 pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+$ ls -lh pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
+-rw-r--r-- 1 a1234 a1234 11G Nov  6 13:42 pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 ```
 
 {% code title="예제 Dockerfile" %}
@@ -238,7 +238,7 @@ $ cat ds-kc-pyxis-1234567.out
 
 ROOT="/scratch/$USER/kisti-container"
 KC="/apps/common/kisti-container/bin/kisti-container"
-IMAGE=$ROOT/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+IMAGE=$ROOT/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 TRAIN_SCRIPT=$ROOT/examples/07-pytorch-deepspeed/train_deepspeed.py
 
 module purge
@@ -321,12 +321,12 @@ $ exit                # 로그아웃 후 다시 로그인
 
 ```bash
 ## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:deepspeed-aarch64' 이미지 빌드
-$ podman build -t pytorch:deepspeed-aarch64 -f Dockerille.pytorch_deepspeed .
+$ podman build -t pytorch:25.11-py3-ds0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
 $ podman images
 REPOSITORY                       TAG                IMAGE ID      CREATED         SIZE
-localhost/pytorch                deepspeed-aarch64  5e7a4783117b  21 minutes ago  22.1 GB
-$ podman image inspect localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64 --format 'image={{.RepoTags}} arch={{.Architecture}} os={{.Os}}'
-image=[localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64] arch=arm64 os=linux
+localhost/pytorch                25.11-py3-ds0.19.9-aarch64  5e7a4783117b  21 minutes ago  22.1 GB
+$ podman image inspect localhost/pytorch:25.11-py3-ds0.19.9-aarch64 --format 'image={{.RepoTags}} arch={{.Architecture}} os={{.Os}}'
+image=[localhost/pytorch:25.11-py3-ds0.19.9-aarch64] arch=arm64 os=linux
 
 ## NGC 이미지 가져오기
 $ podman pull nvcr.io/nvidia/pytorch:25.11-py3
@@ -341,14 +341,14 @@ Writing manifest to image destination
 b9d9faba9659ded5e9c72b694879edb79ef4a6e8786d367a2c22f83837536253
 $ podman images
 REPOSITORY                                 TAG                     IMAGE ID      CREATED        SIZE
-localhost/pytorch                25.11-py3-deepspeed-aarch64       5e7a4783117b  21 minutes ago 22.1 GB
+localhost/pytorch                25.11-py3-ds0.19.9-aarch64       5e7a4783117b  21 minutes ago 22.1 GB
 nvcr.io/nvidia/pytorch                     25.11-py3               b9d9faba9659  19 months ago  22 GB
 ```
 
 {% code title="[ Dockerfile 예시 : Dockerille.pytorch_deepspeed ]" %}
 ```bash
 # 베이스 이미지 지정 (slingshot 고속 네트워크를 지원하는 KISTI 제공 pytorch 이미지)
-ARG BASE_IMAGE=myhub.ksc.re.kr/kisti-container/kisti-pytorch-25.11-gh200-r1-aarch64
+ARG BASE_IMAGE=myhub.ksc.re.kr/kisti-container/kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64
 FROM ${BASE_IMAGE}
 
 # 메타 데이터 설정 (`docker image inspect` 등으로 이미지의 용도 확인)
@@ -375,9 +375,9 @@ CMD ["python3", "--version"]
 **다중 노드 분산 학습**에서는 노드 간 통신 성능이 전체 성능을 좌우합니다. **Slingshot 고속 네트워크**를 **지원**하는 아래 **KISTI 제공  베이스 이미지**를 그대로 사용하거나, 이를 기반으로 사용자 이미지를 빌드 하시기 바랍니다.&#x20;
 
 \
-**(Pytorch : deepspeed 포함)** myhub.ksc.re.kr/kisti-container/kisti-pytorch:25.11-gh200-r1-aarch64
+**(Pytorch : deepspeed 포함)** myhub.ksc.re.kr/kisti-container/kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64
 
-**(NeMo)** myhub.ksc.re.kr/kisti-container/kisti-nemo:25.11.01-gh200-r1-aarch64
+**(NeMo)** myhub.ksc.re.kr/kisti-container/kisti-nemo-25.11.01-slingshot-aarch64
 
 
 
@@ -425,7 +425,7 @@ $ . /apps/common/podman/podman-init.sh
 # csh/tcsh 쉘 사용자는 podman-init.csh 스크립트 실행
 $ source /apps/common/podman/podman-init.csh 
 
-$ podman build -t pytorch:25.11-py3-deepspeed-0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
+$ podman build -t pytorch:25.11-py3-ds0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
 $ podman images
 ```
 {% endhint %}
@@ -443,7 +443,7 @@ $ podman build [옵션] -t [이미지명]:[태그] [Dockerfile경로]
 -v, --volume: 빌드 과정 중 호스트 디렉토리를 마운트해야 할 때 사용
 
 # 현재 디렉터리의 Dockerfile을 사용하여 빌드하기
-$ podman build -t my_pytorch:25.11-py3-deepspeed-0.19.9-aarch64 .
+$ podman build -t pytorch:25.11-py3-ds0.19.9-aarch64 .
 ```
 
 <table data-header-hidden><thead><tr><th width="111.66668701171875" align="center"></th><th width="235.60009765625"></th><th></th></tr></thead><tbody><tr><td align="center"><strong>기능</strong></td><td><strong>명령어</strong></td><td><strong>설명</strong></td></tr><tr><td align="center"><strong>목록 확인</strong></td><td><sub>$ podman images</sub></td><td>로컬에 저장된 이미지 리스트 출력</td></tr><tr><td align="center"><strong>이미지 삭제</strong></td><td><sub>$ podman rmi [이미지ID]</sub></td><td>불필요한 이미지 제거</td></tr><tr><td align="center"><strong>상세 정보</strong></td><td><sub>$ podman inspect [이미지ID]</sub></td><td>이미지 레이어, 환경변수 등 상세 정보 확인</td></tr><tr><td align="center"><strong>태그 변경</strong></td><td><sub>$ podman tag [기존이름] [새이름]</sub></td><td>이미지에 새로운 이름/태그 부여</td></tr></tbody></table>
@@ -507,13 +507,13 @@ $ podman login docker.io
 
 ```
 # 로컬 이미지(pytorch:deepspeed-aarch64)를 myhub 형식으로 태그
-$ podman tag localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64 myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ podman tag localhost/pytorch:25.11-py3-ds0.19.9-aarch64 myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64
 ```
 {% endtab %}
 
 {% tab title="Docker Hub" %}
 <pre><code><strong># 로컬 이미지(pytorch:deepspeed-aarch64)를 Docker Hub 형식으로 태그
-</strong>$ podman tag localhost/pytorch:deepspeed-aarch64 docker.io/[Username]/pytorch:deepspeed-aarch64
+</strong>$ podman tag localhost/pytorch:25.11-py3-ds0.19.9-aarch64 docker.io/[Username]/pytorch:25.11-py3-ds0.19.9-aarch64
 </code></pre>
 {% endtab %}
 {% endtabs %}
@@ -525,13 +525,13 @@ $ podman tag localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64 myhub.ksc.re.k
 {% tabs %}
 {% tab title="myhub" %}
 ```
-$ podman push myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ podman push myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64
 ```
 {% endtab %}
 
 {% tab title="Docker Hub" %}
 ```
-$ podman push docker.io/[Username]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ podman push docker.io/[Username]/pytorch:25.11-py3-ds0.19.9-aarch64
 ```
 {% endtab %}
 {% endtabs %}
@@ -548,17 +548,17 @@ Podman으로 빌드한 이미지를 Enroot 실행용 SquashFS 포맷으로 변�
 $ module load enroot/4.2.0
 <strong>
 </strong><strong># Podman 이미지
-</strong>$ enroot import -o pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh podman://localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+</strong>$ enroot import -o pytorch-25.11-py3-ds0.19.9-aarch64.sqsh podman://localhost/pytorch:25.11-py3-ds0.19.9-aarch64
 
 # Docker Hub 이미지
-$ enroot import -o pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh docker://[Username]/pytorch:deepspeed-aarch64
+$ enroot import -o pytorch-25.11-py3-ds0.19.9-aarch64.sqsh docker://[Username]/pytorch:25.11-py3-ds0.19.9-aarch64
 
 # myhub 이미지
-$ enroot import -o pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh docker://myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ enroot import -o pytorch-25.11-py3-ds0.19.9-aarch64.sqsh docker://myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64
 
 # sqsh 이미지 파일로부터 컨테이너 rootfs(unpacked 디렉터리) 생성 
 # write 가능하며 이미지 빌드 및 시험에 적합 
-$ enroot create -n pytorch-25.11-py3-deepspeed-0.19.9-aarch64 pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+$ enroot create -n pytorch-25.11-py3-ds0.19.9-aarch64 pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
 </code></pre>
 
 {% hint style="info" %}
@@ -575,7 +575,7 @@ Podman으로 빌드한 이미지를 Apptainer 실행용 SIF(Singularity Image Fo
 
 ```bash
 ## Podman 이미지를 tar로 내보낸 후 .sif 파일로 빌드
-$ podman save localhost/pytorch:25.11-py3-deepspeed-0.19.9-aarch64 -o pytorch-25.11-py3-deepspeed-0.19.9-aarch64.tar
+$ podman save localhost/pytorch:25.11-py3-ds0.19.9-aarch64 -o pytorch-25.11-py3-ds0.19.9-aarch64.tar
 
 # Apptainer에서 용량이 큰 이미지를 변환 또는 가져올 때 로그인 노드는 사용자 별 
 # 메모리 용량 제한으로 에러가 발생할 수 있음.
@@ -591,11 +591,11 @@ $
 
 # tar 이미지 파일로부터 변환하기 
 $ module load apptainer/1.6.0
-$ apptainer build pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif docker-archive://pytorch-25.11-py3-deepspeed-0.19.9-aarch64.tar
+$ apptainer build pytorch:-25.11-py3-ds0.19.9-aarch64.sif docker-archive://pytorch-25.11-py3-ds0.19.9-aarch64.tar
 
 ## Docker Hub 또는 myhub에서 이미지 가져오기
 $ module load apptainer/1.6.0
-$ apptainer pull pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif docker://myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64
+$ apptainer pull pytorch:-25.11-py3-ds0.19.9-aarch64.sif docker://myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64
 ```
 
 {% hint style="info" %}
@@ -605,12 +605,12 @@ $ apptainer pull pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif docker://myhub.k
 
 <pre class="language-bash"><code class="lang-bash"><strong>(Pytorch : deepspeed 포함)
 </strong><strong>## GH200 GPU 계산 노드 지원
-</strong>pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh  
-pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif 
+</strong>pytorch-25.11-py3-ds0.19.9-aarch64.sqsh  
+pytorch-25.11-py3-ds0.19.9-aarch64.sif 
 
-## x86_64 CPU + GPU 계산 노드 지원 
-pytorch-25.11-py3-deepspeed-0.19.9-x86_64.sqsh
-pytorch-25.11-py3-deepspeed-0.19.9-x86_64.sif   
+## x86_64 CPU 
+pytorch-2.15.0-cpu-x86_64.sqsh
+pytorch-2.15.0-cpu-x86_64.sif   
 
 (NeMo)
 ## GH200 GPU 계산 노드 지원 
@@ -623,12 +623,12 @@ nemo-25.11.01-aarch64.sif
 * **Slingshot 고속 네트워크 지원 이미지  : /apps/common/kisti-container/images/slingshot**
 
 <pre class="language-bash" data-title="GH200 GPU 계산 노드 지원"><code class="lang-bash"><strong>(Pytorch : deepspeed 포함)
-</strong>kisti-pytorch-25.11-gh200-r1-aarch64.sif  
-kisti-pytorch-25.11-gh200-r1-aarch64.sqsh
+</strong>kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64.sif  
+kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64.sqsh
 
 (NeMo)
-kisti-nemo-25.11.01-gh200-r1-aarch64.sif
-kisti-nemo-25.11.01-gh200-r1-aarch64.sqsh
+kisti-nemo-25.11.01-slingshot-aarch64.sif
+kisti-nemo-25.11.01-slingshot-aarch64.sqsh
 </code></pre>
 {% endhint %}
 
@@ -637,7 +637,7 @@ kisti-nemo-25.11.01-gh200-r1-aarch64.sqsh
 컨테이너 이미지의 CPU 아키텍처는 로그인/계산 노드와 같아야 합니다.
 
 <table><thead><tr><th width="207.98016357421875" align="center">노드 구분
-(Slurm 파티션)</th><th width="167.03265380859375" align="center">CPU 아키텍처</th><th width="127.53631591796875" align="center">GPU</th><th align="center">이미지 파일 예시</th></tr></thead><tbody><tr><td align="center">GH200 GPU 노드<br>(normal)</td><td align="center"><code>aarch64(arm64)</code><br><code>(Grace CPU)</code></td><td align="center">Hopper GPU</td><td align="center"><sub>pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif</sub><br><sub>pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh</sub></td></tr><tr><td align="center">CPU 노드<br>(normal_cpu, bigsmp)</td><td align="center"><code>x86_64</code><br><code>(AMD EPYC CPU)</code></td><td align="center">없음</td><td align="center"><sub>pytorch-25.11-py3-deepspeed-0.19.9-x86_64.sif</sub></td></tr></tbody></table>
+(Slurm 파티션)</th><th width="167.03265380859375" align="center">CPU 아키텍처</th><th width="127.53631591796875" align="center">GPU</th><th align="center">이미지 파일 예시</th></tr></thead><tbody><tr><td align="center">GH200 GPU 노드<br>(normal)</td><td align="center"><code>aarch64(arm64)</code><br><code>(Grace CPU)</code></td><td align="center">Hopper GPU</td><td align="center"><sub>pytorch-25.11-py3-ds0.19.9-aarch64.sif</sub><br><sub>pytorch-25.11-py3-ds0.19.9-aarch64.sqsh</sub></td></tr><tr><td align="center">CPU 노드<br>(normal_cpu, bigsmp)</td><td align="center"><code>x86_64</code><br><code>(AMD EPYC CPU)</code></td><td align="center">없음</td><td align="center"><sub>pytorch-2.15.0-cpu-x86_64.sif</sub></td></tr></tbody></table>
 
 **a. 현재 노드 아키텍처 확인**
 
@@ -655,17 +655,17 @@ x86_64
 
 <pre class="language-bash"><code class="lang-bash"><strong>## Podman
 </strong>## exec format error가 발생하면 이미지와 계산 노드의 아키텍처를 먼저 비교합니다. 
-<strong>$ podman image inspect myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-deepspeed-0.19.9-aarch64 --format '{{.Architecture}}'
+<strong>$ podman image inspect myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64 --format '{{.Architecture}}'
 </strong>arm64
 
 ## Enroot
 $ module load enroot/4.2.0
-$ enroot start pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh uname -m
+$ enroot start pytorch-25.11-py3-ds0.19.9-aarch64.sqsh uname -m
 aarch64
 
 ## Apptainer
 $ module load apptainer/1.6.0
-$ apptainer inspect --labels pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif | grep build-arch
+$ apptainer inspect --labels pytorch-25.11-py3-ds0.19.9-aarch64.sif | grep build-arch
 org.label-schema.build-arch: amd64   
 </code></pre>
 
@@ -685,7 +685,7 @@ org.label-schema.build-arch: amd64
 
 $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus-per-node=4 \
 --exclusive --time=01:00:00
-$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh"
+$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh"
 $ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 $ module load enroot/4.2.0
 $ enroot start "$IMAGE" "$PROGRAM"
@@ -695,7 +695,7 @@ GPU_SMOKE_PASS host=node0001 gpu=NVIDIA GH200 120GB shape=(2048, 2048) mean=0.03
 # 설정하여 사용자 프로그램을 실행할 수 있음  
 
 $ module load enroot/4.2.0
-$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh"
+$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh"
 $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus-per-node=4 \
 --exclusive --time=01:00:00 --container-image="$IMAGE" 
 $ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
@@ -720,7 +720,7 @@ GPU_SMOKE_PASS host=node0001 gpu=NVIDIA GH200 120GB shape=(2048, 2048) mean=0.03
 
 $ salloc --partition=normal --comment="field=misc;appl=pytorch" --nodes=1 --gpus-per-node=4 \
 --exclusive --time=01:00:00
-$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sif"
+$ export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sif"
 $ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 $ module load apptainer/1.6.0
 $ apptainer exec --nv "$IMAGE" python3 "$PROGRAM"
@@ -795,7 +795,7 @@ Apptainer, Enroot에서 kisti-container는  Slurm task 안에서 실행되는 Wr
 #SBATCH --output=%x-%j.out
 #SBATCH --error=%x-%j.err
 
-export IMAGE="/apps/common/kisti-container/images/25.11-py3-deepspeed-0.19.9-aarch64.sif"
+export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sif"
 export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 
 module purge
@@ -831,7 +831,7 @@ srun kisti-container --runtime pyxis ...
 #SBATCH --output=%x-%j.out
 #SBATCH --error=%x-%j.err
 
-export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh"
+export IMAGE="/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh"
 export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 
 module purge
@@ -866,7 +866,7 @@ module load enroot/4.2.0
 #SBATCH --output=%x-%j.out
 #SBATCH --error=%x-%j.err
 
-IMAGE=/apps/common/kisti-container/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+IMAGE=/apps/common/kisti-container/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 
 module purge
 module load aws-ofi-nccl/1.20.0
@@ -1134,7 +1134,7 @@ srun \
 #SBATCH --error=%x-%j.err
 
 ROOT=/scratch/$USER/kisti-container
-IMAGE=$ROOT/images/slingshot/kisti-pytorch-25.11-gh200-r1-aarch64.sqsh 
+IMAGE=$ROOT/images/slingshot/kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64.sqsh 
 PROGRAM=$ROOT/examples/04-pytorch-ddp/ddp_smoke.py
 
 CHECKPOINT_DIR=$SLURM_SUBMIT_DIR/checkpoints/ddp-pyxis-$SLURM_JOB_ID
@@ -1186,7 +1186,7 @@ srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
 
 ROOT=/scratch/$USER/kisti-container
 KC="/apps/common/kisti-container/bin/kisti-container"
-IMAGE=$ROOT/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+IMAGE=$ROOT/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 PROGRAM=$ROOT/examples/04-pytorch-ddp/ddp_smoke.py
 
 CHECKPOINT_DIR=$SLURM_SUBMIT_DIR/checkpoints/kc-ddp-pyxis-$SLURM_JOB_ID
@@ -1320,7 +1320,7 @@ NVIDIA의 AI 모델 개발·학습 프레임워크입니다. 현재 예제의 **
 #SBATCH --error=%x-%j.err
 
 ROOT="/scratch/$USER/kisti-container"
-IMAGE="$ROOT/images/slingshot/kisti-nemo-25.11.01-gh200-r1-aarch64.sqsh"
+IMAGE="$ROOT/images/slingshot/kisti-nemo-25.11.01-slingshot-aarch64.sqsh"
 TRAIN_SCRIPT="$ROOT/examples/06-nemo-megatron/nemo_megatron_tp4_dp2_smoke.py"
 
 CHECKPOINT_DIR=${SLURM_SUBMIT_DIR}/checkpoints/nemo-pyxis-${SLURM_JOB_ID}
@@ -1452,7 +1452,7 @@ DeepSpeed는 실행 중 CUDA 커널을 컴파일 해 캐시에 저장합니다. 
 #SBATCH --error=%x-%j.err
 
 ROOT="/scratch/$USER/kisti-container"
-IMAGE="$ROOT/images/slingshot/kisti-pytorch-25.11-gh200-r1-aarch64.sqsh"
+IMAGE="$ROOT/images/slingshot/kisti-pytorch-25.11-py3-ds0.19.9-slingshot-aarch64.sqsh"
 TRAIN_SCRIPT="$ROOT/examples/07-pytorch-deepspeed/train_deepspeed.py"
 
 module purge
@@ -1509,7 +1509,7 @@ NeMo 예제와 동일한 구조입니다. 캐시 환경변수는 kisit-container
 
 ROOT="/scratch/$USER/kisti-container"
 KC="/apps/common/kisti-container/bin/kisti-container"
-IMAGE=$ROOT/images/pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+IMAGE=$ROOT/images/pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 TRAIN_SCRIPT=$ROOT/examples/07-pytorch-deepspeed/train_deepspeed.py
 
 module purge
