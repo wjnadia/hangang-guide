@@ -320,7 +320,7 @@ $ exit                # 로그아웃 후 다시 로그인
 사용자 소스 코드나 특정 라이브러리를 포함한 커스텀 이미지를 생성합니다.
 
 ```bash
-## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:deepspeed-aarch64' 이미지 빌드
+## 현재 디렉터리(.)의 Dockerille.pytorch_deepspeed로 'pytorch:25.11-py3-ds0.19.9-aarch64' 이미지 빌드
 $ podman build -t pytorch:25.11-py3-ds0.19.9-aarch64 -f Dockerille.pytorch_deepspeed .
 $ podman images
 REPOSITORY                       TAG                IMAGE ID      CREATED         SIZE
@@ -506,13 +506,13 @@ $ podman login docker.io
 **\[프로젝트명]**&#xC740; myhub에 로그인하여 생성한 **사용자 프로젝트**를 지정해야 합니다.&#x20;
 
 ```
-# 로컬 이미지(pytorch:deepspeed-aarch64)를 myhub 형식으로 태그
+# 로컬 이미지(pytorch:25.11-py3-ds0.19.9-aarch64)를 myhub 형식으로 태그
 $ podman tag localhost/pytorch:25.11-py3-ds0.19.9-aarch64 myhub.ksc.re.kr/[프로젝트명]/pytorch:25.11-py3-ds0.19.9-aarch64
 ```
 {% endtab %}
 
 {% tab title="Docker Hub" %}
-<pre><code><strong># 로컬 이미지(pytorch:deepspeed-aarch64)를 Docker Hub 형식으로 태그
+<pre><code><strong># 로컬 이미지(pytorch:25.11-py3-ds0.19.9-aarch64)를 Docker Hub 형식으로 태그
 </strong>$ podman tag localhost/pytorch:25.11-py3-ds0.19.9-aarch64 docker.io/[Username]/pytorch:25.11-py3-ds0.19.9-aarch64
 </code></pre>
 {% endtab %}
@@ -558,7 +558,7 @@ $ enroot import -o pytorch-25.11-py3-ds0.19.9-aarch64.sqsh docker://myhub.ksc.re
 
 # sqsh 이미지 파일로부터 컨테이너 rootfs(unpacked 디렉터리) 생성 
 # write 가능하며 이미지 빌드 및 시험에 적합 
-$ enroot create -n pytorch-25.11-py3-ds0.19.9-aarch64 pytorch-25.11-py3-deepspeed-0.19.9-aarch64.sqsh
+$ enroot create -n pytorch-25.11-py3-ds0.19.9-aarch64 pytorch-25.11-py3-ds0.19.9-aarch64.sqsh
 </code></pre>
 
 {% hint style="info" %}
