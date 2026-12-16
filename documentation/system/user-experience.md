@@ -37,7 +37,7 @@
 ## 나. 로그인 <a href="#id-1" id="id-1"></a>
 
 * 사용자는 한강 시스템 로그인 노드(hangang.ksc.re.kr, hangang-cpu.ksc.re.kr)를 통해 접근 가능합니다. (하단, 노드 구성 참조).
-  * 웹 브라우저를 통해 MyKSC(KISTI 슈퍼컴퓨터 웹 서비스 포털, [https://portal.my-6th.ksc.re.kr](https://portal.my-6th.ksc.re.kr))에 로그인하여 GUI 기반의 HPC 및 AI/데이터분석 서비스를 활용할 수 있습니다. (사용법은 [MyKSC 지침서](https://docs-ksc.gitbook.io/myksc-hangang) 참조)
+  * 웹 브라우저를 통해 MyKSC(KISTI 슈퍼컴퓨터 웹 서비스 포털, [https://my.ksc.re.kr](https://my.ksc.re.kr/))에 로그인하여 GUI 기반의 HPC 및 AI/데이터분석 서비스를 활용할 수 있습니다. (사용법은 [MyKSC 지침서](https://docs-ksc.gitbook.io/myksc-hangang) 참조)
 * 기본 문자셋(encoding)은 유니코드(UTF-8)입니다.
 * 로그인 노드에 대한 접근은 ssh, scp, sftp, X11 만 허용됩니다.
 
