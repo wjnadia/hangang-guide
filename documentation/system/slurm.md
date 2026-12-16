@@ -14,7 +14,7 @@ Hangang 시스템 작업 스케쥴러는 SLURM을 사용합니다. 이 장에서
 
 ### 2. 큐 소개
 
-<table data-search="false"><thead><tr><th width="163.396484375" align="center">큐이름</th><th width="591.6759033203125" align="center">소개</th></tr></thead><tbody><tr><td align="center">normal</td><td align="center">GPU를 활용하고자 하는 사용자를 위한 큐</td></tr><tr><td align="center">natStr</td><td align="center">GPU를 활용하고자 하는 혁신지원사업 및 국가전략 프로그램 사용자를 위한 큐</td></tr><tr><td align="center">normal_cpu</td><td align="center">CPU를 활용하고자 하는 사용자를 위한 큐</td></tr><tr><td align="center">long_cpu</td><td align="center">CPU를 활용하고자 하는 사용자를 위한 큐[Walltime 60시간]</td></tr><tr><td align="center">hugemem</td><td align="center">대용량 메모리가 필요한 사용자를 위한 큐</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="163.396484375" align="center">큐이름</th><th width="591.6759033203125" align="center">소개</th></tr></thead><tbody><tr><td align="center">normal</td><td align="center">GPU를 활용하고자 하는 사용자를 위한 큐</td></tr><tr><td align="center">natStr</td><td align="center">국가전략 프로그램 사용자를 위한 큐</td></tr><tr><td align="center">normal_cpu</td><td align="center">CPU를 활용하고자 하는 사용자를 위한 큐</td></tr><tr><td align="center">long_cpu</td><td align="center">CPU를 활용하고자 하는 사용자를 위한 큐[Walltime 60시간]</td></tr><tr><td align="center">hugemem</td><td align="center">대용량 메모리가 필요한 사용자를 위한 큐</td></tr></tbody></table>
 
 ## 나. SLURM 스케줄러에서 사용하는 기본 6가지 명령어
 
