@@ -211,7 +211,7 @@ Slurm을 이용한 실행 예제는 다음과 같습니다.
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:10:00
 
@@ -224,7 +224,7 @@ module load aws-ofi-nccl/1.20.0 libfabric/2.3.1 apptainer/1.6.0
 export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
 export MASTER_PORT=$((20000 + SLURM_JOB_ID % 20000))
 
-srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
+srun  --cpus-per-task=288 --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
      --gpu-bind=none --gres-flags=allow-task-sharing \
   "$KC" --runtime apptainer --workload generic --mpi none --nccl ofi "$IMAGE" \
     torchrun \

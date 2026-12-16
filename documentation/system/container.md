@@ -230,7 +230,7 @@ $ cat ds-kc-pyxis-1234567.out
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -258,10 +258,14 @@ export XDG_CACHE_HOME=$CACHE_ROOT/xdg
 
 ## kisti-conatiner Wrapper를 사용하여 Enroot 컨테이너에서 병렬학습 예제 실행  
 ## pyxis : Enroot 컨테이너 런타임을 위한 Slurm 스케줄러 플러그인
-  "${KC}" \
+"${KC}" \
     --runtime pyxis --workload pytorch-dist \
-    --launcher torchrun --local-processes 4 --nccl ofi \
-    --diagnose \
+    --launcher torchrun --local-processes 4 \
+    --srun-arg --cpus-per-task=288 \
+    --env TRITON_CACHE_DIR=$TRITON_CACHE_DIR \
+    --env TORCH_EXTENSIONS_DIR=$TORCH_EXTENSIONS_DIR \
+    --env XDG_CACHE_HOME=$XDG_CACHE_HOME \
+    --env "NCCL_PROTO=$NCCL_PROTO" --nccl ofi --diagnose \
     "$IMAGE" "$TRAIN_SCRIPT" --deepspeed --deepspeed_config ${SLURM_SUBMIT_DIR}/ds_config.json --epochs 2
 ```
 {% endcode %}
@@ -794,7 +798,7 @@ $ kisti-container --help
 
 #### **2) 주요 옵션**
 
-<table data-search="false"><thead><tr><th width="178.07244873046875">옵션</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>--runtime</code></td><td> <code>pyxis,enroot,apptainer</code></td><td>컨테이너 런타임<br>(Default : pyxis)</td></tr><tr><td><code>--workload</code></td><td><code>generic</code>, <code>pytorch-dist*</code></td><td>워크로드 구분 <br>(Default : generic)</td></tr><tr><td><code>--launcher</code></td><td><code>srun-native</code>, <code>torchrun</code></td><td>분산 프로세스 생성 방식** <br>(Default : srun-native)</td></tr><tr><td><code>--local-processes</code></td><td>양의 정수</td><td>노드별 torchrun worker 수</td></tr><tr><td><code>--mpi</code></td><td><code>none</code>, <code>cray</code>, <code>openmpi</code>, <code>auto</code></td><td>MPI 구성 <br>(Default : auto)</td></tr><tr><td><code>--nccl</code></td><td><code>none</code>, <code>native</code>, <code>ofi</code>, <code>auto</code></td><td>NCCL 전송 구성 <br>(Default : none)</td></tr><tr><td><code>--provider</code></td><td>cxi</td><td>MPI/NCCL OFI Provider <br>(Default : cxi)</td></tr><tr><td><code>-B</code>, <code>--bind</code></td><td><code>SRC:DST:MODE</code></td><td>추가 마운트</td></tr><tr><td><code>--env</code></td><td><code>NAME=VALUE</code></td><td>컨테이너에 전달할 환경 변수</td></tr><tr><td><code>--diagnose</code></td><td>값 없음</td><td>rank 0에서 결정된 설정 출력</td></tr><tr><td><code>--debug-nccl</code></td><td>값 없음</td><td>NCCL 디버그 정보 출력</td></tr><tr><td><code>--doctor</code></td><td>값 없음</td><td>GPU, CXI, OFI 라이브러리 사전 점검</td></tr><tr><td><code>--dry-run</code></td><td>값 없음</td><td>실행하지 않고 최종 명령 출력</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="178.07244873046875">옵션</th><th>값</th><th>설명</th></tr></thead><tbody><tr><td><code>--runtime</code></td><td> <code>pyxis,enroot,apptainer</code></td><td>컨테이너 런타임<br>(Default : pyxis)</td></tr><tr><td><code>--workload</code></td><td><code>generic</code>, <code>pytorch-dist*</code></td><td>워크로드 구분 <br>(Default : generic)</td></tr><tr><td><code>--launcher</code></td><td><code>srun-native</code>, <code>torchrun</code></td><td>분산 프로세스 생성 방식** <br>(Default : srun-native)</td></tr><tr><td><code>--local-processes</code></td><td>양의 정수</td><td>노드별 torchrun worker 수</td></tr><tr><td><code>--mpi</code></td><td><code>none</code>, <code>cray</code>, <code>openmpi</code>, <code>auto</code></td><td>MPI 구성 <br>(Default : auto)</td></tr><tr><td><code>--nccl</code></td><td><code>none</code>, <code>native</code>, <code>ofi</code>, <code>auto</code></td><td>NCCL 전송 구성 <br>(Default : none)</td></tr><tr><td><code>--provider</code></td><td>cxi</td><td>MPI/NCCL OFI Provider <br>(Default : cxi)</td></tr><tr><td><code>-B</code>, <code>--bind</code></td><td><code>SRC:DST:MODE</code></td><td>추가 마운트</td></tr><tr><td><code>--env</code></td><td><code>NAME=VALUE</code></td><td>컨테이너에 전달할 환경 변수</td></tr><tr><td><code>--srun-arg</code></td><td>ARG</td><td>srun 옵션 추가</td></tr><tr><td><code>--diagnose</code></td><td>값 없음</td><td>rank 0에서 결정된 설정 출력</td></tr><tr><td><code>--debug-nccl</code></td><td>값 없음</td><td>NCCL 디버그 정보 출력</td></tr><tr><td><code>--doctor</code></td><td>값 없음</td><td>GPU, CXI, OFI 라이브러리 사전 점검</td></tr><tr><td><code>--dry-run</code></td><td>값 없음</td><td>실행하지 않고 최종 명령 출력</td></tr></tbody></table>
 
 \***pytorch-dist** : torch.distributed 기반 분산 학습 (DDP, FSDP, DeepSpeed, NeMo/Megatron 등)
 
@@ -814,11 +818,12 @@ Apptainer, Enroot에서 kisti-container는  Slurm task 안에서 실행되는 Wr
 ```bash
 
 #!/bin/bash
-#SBATCH --job-name=kc-gpu-sing
+#SBATCH --job-name=gpu-kc-apptainer
 #SBATCH --partition=normal
 #SBATCH --comment="field=misc;appl=pytorch"
 #SBATCH --nodes=1
-#SBATCH --gpus-per-node=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --gpus-per-node=4
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -829,7 +834,7 @@ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 
 module purge
 module load apptainer/1.6.0
-srun --mpi=none \
+srun --cpus-per-task=72 --mpi=none \
   /apps/common/kisti-container/bin/kisti-container \
     --runtime apptainer \
     "$IMAGE" python3 "$PROGRAM"
@@ -850,11 +855,12 @@ srun kisti-container --runtime pyxis ...
 ```bash
 
 #!/bin/bash
-#SBATCH --job-name=kc-gpu-pyxis
+#SBATCH --job-name=gpu-kc-pyxis
 #SBATCH --partition=normal
 #SBATCH --comment="field=misc;appl=pytorch"
 #SBATCH --nodes=1
-#SBATCH --gpus-per-node=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --gpus-per-node=4
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -865,7 +871,9 @@ export PROGRAM="/apps/common/kisti-container/examples/02-gpu-smoke/gpu_smoke.py"
 
 module purge
 module load enroot/4.2.0
+
 /apps/common/kisti-container/bin/kisti-container \
+  --srun-arg --cpus-per-task=72 \
   --runtime pyxis \
   "$IMAGE" python3 "$PROGRAM
 ```
@@ -887,9 +895,9 @@ module load enroot/4.2.0
 #SBATCH --partition=normal
 #SBATCH --comment="field=misc;appl=pytorch"
 #SBATCH --nodes=2
-#SBATCH --ntasks-per-node=4
+#SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -903,7 +911,7 @@ module load libfabric/2.3.1
 module load enroot/4.2.0
 
 ## 계산노드의 CXI 및 NCC 플러그인 등의 통신 환경 점검을 위해 --nccl ofi --doctor 옵션 설정
-srun --nodes=2 --ntasks=2 --ntasks-per-node=1 \
+srun --nodes=2 --ntasks=2 --ntasks-per-node=1 --cpus-per-task=288 \
   --gpus-per-node=4 --gpu-bind=none --gres-flags=allow-task-sharing \
   --mpi=none \
   /apps/common/kisti-container/bin/kisti-container \
@@ -1156,7 +1164,7 @@ srun \
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=4
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=72
 #SBATCH --exclusive
 #SBATCH --time=00:15:00
 #SBATCH --output=%x-%j.out
@@ -1184,7 +1192,7 @@ echo "MASTER=$MASTER_ADDR:$MASTER_PORT WORLD_SIZE=$WORLD_SIZE"
 #export NCCL_DEBUG=INFO
 #export NCCL_DEBUG_SUBSYS=INIT,NET
 
-srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
+srun --cpus-per-task=72 --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
   --gpu-bind=none --gres-flags=allow-task-sharing \
   --container-image="$IMAGE" \
   python3 "$PROGRAM"
@@ -1207,7 +1215,7 @@ srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=4
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=72
 #SBATCH --exclusive
 #SBATCH --time=00:15:00
 #SBATCH --output=%x-%j.out
@@ -1229,6 +1237,7 @@ module load enroot/4.2.0
 export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 "$KC" \
+  --srun-arg --cpus-per-task=72 \
   --runtime pyxis --workload pytorch-dist \
   --launcher srun-native --nccl ofi --debug-nccl --diagnose \
   "$IMAGE" python3 "$PROGRAM"
@@ -1342,7 +1351,7 @@ NVIDIA의 AI 모델 개발·학습 프레임워크입니다. 현재 예제의 **
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -1354,6 +1363,15 @@ TRAIN_SCRIPT="$ROOT/examples/06-nemo-megatron/nemo_megatron_tp4_dp2_smoke.py"
 
 CHECKPOINT_DIR=${SLURM_SUBMIT_DIR}/checkpoints/nemo-pyxis-${SLURM_JOB_ID}
 mkdir -p "$CHECKPOINT_DIR"
+
+CACHE_ROOT="$SLURM_SUBMIT_DIR/.nemo-cache-$SLURM_JOB_ID-pyxis"
+export XDG_CACHE_HOME="$CACHE_ROOT"
+export TRITON_CACHE_DIR="$CACHE_ROOT/triton"
+export TORCH_EXTENSIONS_DIR="$CACHE_ROOT/torch_extensions"
+export FLASHINFER_WORKSPACE_BASE="$CACHE_ROOT"
+export TVM_FFI_DISABLE_TORCH_C_DLPACK=1
+mkdir -p "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR" || exit 1
+
 export CUDA_DEVICE_MAX_CONNECTIONS=${CUDA_DEVICE_MAX_CONNECTIONS:-1}
 
 module purge
@@ -1368,8 +1386,9 @@ export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 echo "MASTER=$MASTER_ADDR:$MASTER_PORT NODES=$SLURM_NNODES"
 
-srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
+srun --cpus-per-task=288 --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
   --gpu-bind=none --gres-flags=allow-task-sharing \
+  --container-env=XDG_CACHE_HOME,TRITON_CACHE_DIR,TORCH_EXTENSIONS_DIR,FLASHINFER_WORKSPACE_BASE,TVM_FFI_DISABLE_TORCH_C_DLPACK,NCCL_PROTO \
   --container-image="$IMAGE" \
   torchrun \
     --nnodes=$SLURM_NNODES \
@@ -1395,7 +1414,7 @@ srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -1408,6 +1427,16 @@ TRAIN_SCRIPT="$ROOT/examples/06-nemo-megatron/nemo_megatron_tp4_dp2_smoke.py"
 
 CHECKPOINT_DIR=${SLURM_SUBMIT_DIR}/checkpoints/nemo-kc-pyxis-${SLURM_JOB_ID}
 mkdir -p "$CHECKPOINT_DIR"
+
+umask 077
+CACHE_ROOT="$SLURM_SUBMIT_DIR/.nemo-cache-$SLURM_JOB_ID-kc-pyxis"
+export XDG_CACHE_HOME="$CACHE_ROOT"
+export TRITON_CACHE_DIR="$CACHE_ROOT/triton"
+export TORCH_EXTENSIONS_DIR="$CACHE_ROOT/torch_extensions"
+export FLASHINFER_WORKSPACE_BASE="$CACHE_ROOT"
+export TVM_FFI_DISABLE_TORCH_C_DLPACK=1
+mkdir -p "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR" || exit 1
+
 export CUDA_DEVICE_MAX_CONNECTIONS=${CUDA_DEVICE_MAX_CONNECTIONS:-1}
 
 module purge
@@ -1418,6 +1447,13 @@ module load enroot/4.2.0
 export NCCL_PROTO=${NCCL_PROTO:-^LL128}
 
 "$KC" \
+  --srun-arg --cpus-per-task=288 \
+  --env "XDG_CACHE_HOME=$XDG_CACHE_HOME" \
+  --env "TRITON_CACHE_DIR=$TRITON_CACHE_DIR" \
+  --env "TORCH_EXTENSIONS_DIR=$TORCH_EXTENSIONS_DIR" \
+  --env "FLASHINFER_WORKSPACE_BASE=$FLASHINFER_WORKSPACE_BASE" \
+  --env "TVM_FFI_DISABLE_TORCH_C_DLPACK=$TVM_FFI_DISABLE_TORCH_C_DLPACK" \
+  --env "NCCL_PROTO=$NCCL_PROTO" \
   --runtime pyxis --workload pytorch-dist \
   --launcher torchrun --local-processes 4 --nccl ofi \
   --env "CUDA_DEVICE_MAX_CONNECTIONS=$CUDA_DEVICE_MAX_CONNECTIONS" \
@@ -1474,7 +1510,7 @@ DeepSpeed는 실행 중 CUDA 커널을 컴파일 해 캐시에 저장합니다. 
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -1504,7 +1540,7 @@ export TRITON_CACHE_DIR=$CACHE_ROOT/triton
 export TORCH_EXTENSIONS_DIR=$CACHE_ROOT/torch_extensions
 export XDG_CACHE_HOME=$CACHE_ROOT/xdg
 
-srun --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
+srun --cpus-per-task=288 --mpi=none --kill-on-bad-exit=1 --distribution=block:block \
   --gpu-bind=none --gres-flags=allow-task-sharing \
   --container-image="$IMAGE" \
   torchrun \
@@ -1530,7 +1566,7 @@ NeMo 예제와 동일한 구조입니다. 캐시 환경변수는 kisit-container
 #SBATCH --nodes=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gpus-per-node=4
-#SBATCH --cpus-per-task=72
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
 #SBATCH --time=00:30:00
 #SBATCH --output=%x-%j.out
@@ -1558,8 +1594,12 @@ export XDG_CACHE_HOME=$CACHE_ROOT/xdg
 
 "${KC}" \
     --runtime pyxis --workload pytorch-dist \
-    --launcher torchrun --local-processes 4 --nccl ofi \
-    --diagnose \
+    --launcher torchrun --local-processes 4 \
+    --srun-arg --cpus-per-task=288 \
+    --env TRITON_CACHE_DIR=$TRITON_CACHE_DIR \
+    --env TORCH_EXTENSIONS_DIR=$TORCH_EXTENSIONS_DIR \
+    --env XDG_CACHE_HOME=$XDG_CACHE_HOME \
+    --env "NCCL_PROTO=$NCCL_PROTO" --nccl ofi --diagnose \
     "$IMAGE" "$TRAIN_SCRIPT" --deepspeed --deepspeed_config ${SLURM_SUBMIT_DIR}/ds_config.json --epochs 2
 ```
 
