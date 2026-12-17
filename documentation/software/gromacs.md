@@ -5,6 +5,10 @@ GROMACS는 생체분자 시스템을 주 대상으로 하는 분자동역학(MD)
 > * 기준 버전: **GROMACS 2025.4**
 > * GPU 파티션에서는 **Grace CPU 전용 빌드**와 **CUDA 빌드** 두 가지를 사용할 수 있습니다.
 
+{% hint style="info" %}
+GROMACS 2025.4, 2026.4가 한강 시스템에 설치되어 있습니다. 직접 설치하지 않고 사용하려면 각 배치 스크립트 샘플의 **시스템 설치 모듈 사용** 탭을 참고하세요. 설치된 버전은 `module avail gromacs`로 확인할 수 있습니다.
+{% endhint %}
+
 ***
 
 ## 1. CPU 파티션
@@ -109,6 +113,51 @@ $ tar xzf GROMACS_heterogeneous_parallelization_benchmark_info_and_systems_JCP.t
 
 1노드 × 256 MPI rank(rank당 OpenMP 1 thread)로 실행하는 예제입니다. (1 Node, 256 Procs/N, 1 Thread/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --job-name=gromacs_cpu
+#SBATCH --comment="field=mse;appl=gromacs"
+#SBATCH --partition=normal_cpu
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=256       # MPI rank 수/노드
+#SBATCH --cpus-per-task=1           # OpenMP thread 수/rank
+#SBATCH --time=01:00:00
+#SBATCH --exclusive
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.out
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load PrgEnv-cray/8.6.0
+module load craype-x86-turin
+module load cray-fftw
+module load gromacs/2025.4
+
+TPR=<STMV 경로>/stmv/topol.tpr
+
+ulimit -s unlimited
+export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export OMP_PLACES=cores
+export OMP_PROC_BIND=close
+export GMX_MAXBACKUP=-1             # 반복 실행 시 #md.log.1# 백업 파일 생성 방지
+
+cd ${SLURM_SUBMIT_DIR}
+
+# 2. 실행
+srun --cpu-bind=cores gmx_mpi mdrun -s ${TPR} -g md_${SLURM_JOB_ID}.log \
+  -notunepme -ntomp ${OMP_NUM_THREADS} -pin on -pinstride 1 \
+  -pme cpu -nb cpu -bonded cpu -update cpu -dlb yes \
+  -v -resethway -nsteps 50000 -noconfout
+
+grep "Performance:" md_${SLURM_JOB_ID}.log
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --job-name=gromacs_cpu
@@ -149,6 +198,8 @@ srun --cpu-bind=cores ${GMX_DIR}/bin/gmx_mpi mdrun -s ${TPR} -g md_${SLURM_JOB_I
 
 grep "Performance:" md_${SLURM_JOB_ID}.log
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch gromacs_cpu.sh
@@ -242,6 +293,48 @@ $ make install
 
 1노드 × 288 MPI rank(rank당 OpenMP 1 thread)로 실행하는 예제입니다. (1 Node, 288 Procs/N, 1 Thread/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --job-name=gromacs_grace
+#SBATCH --comment="field=mse;appl=gromacs"
+#SBATCH --partition=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=288
+#SBATCH --gres=gpu:4
+#SBATCH --time=01:00:00
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.out
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load PrgEnv-gnu/8.6.0
+module load craype-arm-grace
+module swap cray-mpich/9.1.0 cray-mpich/9.0.1
+module load cray-fftw
+module load gromacs/2025.4_cpu
+
+TPR=<STMV 경로>/stmv/topol.tpr
+
+ulimit -s unlimited
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+export OMP_NUM_THREADS=1
+export GMX_MAXBACKUP=-1
+
+cd ${SLURM_SUBMIT_DIR}
+
+# 2. 실행
+srun --cpus-per-task=1 --cpu-bind=cores gmx_mpi mdrun -s ${TPR} -g md_${SLURM_JOB_ID}.log \
+  -ntomp 1 -pin on -pme cpu -nb cpu -bonded cpu -update cpu -dlb yes \
+  -v -notunepme -resethway -nsteps 50000 -noconfout
+
+grep "Performance:" md_${SLURM_JOB_ID}.log
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --job-name=gromacs_grace
@@ -279,6 +372,8 @@ srun --cpus-per-task=1 --cpu-bind=cores ${GMX_DIR}/bin/gmx_mpi mdrun -s ${TPR} -
 
 grep "Performance:" md_${SLURM_JOB_ID}.log
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch gromacs_grace.sh
@@ -374,6 +469,58 @@ $ make install
 
 1노드 × GPU 4개, GPU당 1 MPI rank, rank당 72 threads로 실행하는 예제입니다. (1 Node, 4 GPUs/N, 1 Proc/G, 72 Thrds/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --job-name=gromacs_gpu
+#SBATCH --comment="field=mse;appl=gromacs"
+#SBATCH --partition=normal
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=72
+#SBATCH --gres=gpu:4
+#SBATCH --time=01:00:00
+#SBATCH --exclusive
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.out
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load PrgEnv-gnu
+module load craype-arm-grace
+module swap cray-mpich/9.1.0 cray-mpich/9.0.1    # CUDA 12.x는 cray-mpich/9.0.1과 호환
+module load cuda/12.8
+module swap cray-libsci cray-libsci/25.09.0
+module load cray-pmi/6.1.16
+module load craype-accel-nvidia90                # 반드시 cuda 모듈 다음
+module load gromacs/2025.4_gpu
+
+TPR=<STMV 경로>/stmv/topol.tpr
+
+ulimit -s unlimited
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export MPICH_GPU_SUPPORT_ENABLED=1      # GPU 직접 통신
+export GMX_FORCE_GPU_AWARE_MPI=1
+export GMX_ENABLE_DIRECT_GPU_COMM=1
+
+cd ${SLURM_SUBMIT_DIR}
+
+# 2. 실행 (GPU당 1 rank, rank마다 GH200 소켓 1개 할당)
+srun --cpus-per-task=${SLURM_CPUS_PER_TASK} --cpu-bind=none \
+  gmx_mpi mdrun -s ${TPR} -deffnm md \
+    -nb gpu -pme gpu -bonded gpu -update gpu -npme 1 \
+    -ntomp ${OMP_NUM_THREADS} -pin on \
+    -nsteps 50000 -v
+
+grep "Performance:" md.log
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --job-name=gromacs_gpu
@@ -422,6 +569,8 @@ srun --cpus-per-task=${SLURM_CPUS_PER_TASK} --cpu-bind=none \
 
 grep "Performance:" md.log
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch gromacs_gpu.sh
