@@ -5,6 +5,10 @@ LAMMPS(Large-scale Atomic/Molecular Massively Parallel Simulator)는 분자동�
 > * 이 문서는 LAMMPS 소스의 **stable\_30Sep2026** 버전 기준입니다.
 > * GPU 파티션에서는 **GPU 패키지**와 **KOKKOS 패키지** 두 가지 가속 방식을 사용할 수 있습니다.
 
+{% hint style="info" %}
+LAMMPS 30Sep2026이 시스템에 설치되어 있습니다. 직접 설치하지 않고 사용하려면 각 배치 스크립트 샘플의 **시스템 설치 모듈 사용** 탭을 참고하세요. 설치된 버전은 `module avail lammps`로 확인할 수 있습니다.&#x20;
+{% endhint %}
+
 ## 1. CPU 파티션
 
 ### 설치 환경
@@ -93,6 +97,38 @@ $ cp <LAMMPS 소스 경로>/bench/in.rhodo.scaled <LAMMPS 소스 경로>/bench/d
 
 1노드 × 128 MPI rank(rank당 OpenMP 2 threads)로 실행하는 예제입니다. (1 Node, 128 Procs/N, 2 Threads/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --time=00:10:00
+#SBATCH --partition=normal_cpu
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=128
+#SBATCH --cpus-per-task=2
+#SBATCH --comment etc
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load craype-x86-turin
+module load xpmem
+module load PrgEnv-gnu
+module load cray-fftw
+module load lammps/30Sep2026
+
+export FI_CXI_RX_MATCH_MODE=hybrid
+export FI_MR_CACHE_MONITOR=kdreg2
+export OMP_PLACES=threads
+export OMP_PROC_BIND=spread
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+
+# 2. 실행
+srun --cpus-per-task=$SLURM_CPUS_PER_TASK --distribution=block:block --cpu-bind=cores --mem-bind=local \
+  lmp -sf omp -pk omp 0 -var x 1 -var y 1 -var z 1 -in ./in.rhodo.scaled
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --time=00:10:00
@@ -122,6 +158,8 @@ export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 srun --cpus-per-task=$SLURM_CPUS_PER_TASK --distribution=block:block --cpu-bind=cores --mem-bind=local \
   $LAMMPS_DIR/bin/lmp -sf omp -pk omp 0 -var x 1 -var y 1 -var z 1 -in ./in.rhodo.scaled
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch lammps_cpu.sh
@@ -273,6 +311,51 @@ srun -N $SLURM_NNODES --ntasks-per-node=1 bash -c \
 
 4노드 × 노드당 GPU 4개, GPU당 12 MPI rank, rank당 6 threads로 실행하는 예제입니다. (4 Nodes, 4 GPUs/N, 12 Procs/G, 6 Thrds/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --time=00:10:00
+#SBATCH --partition=normal
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=48
+#SBATCH --gres=gpu:4
+#SBATCH --comment="field=misc;appl=misc"
+#SBATCH --exclusive
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load PrgEnv-nvidia
+module load craype-arm-grace
+module swap nvidia/26.3 nvidia/25.3
+module swap cray-mpich/9.1.0 cray-mpich/9.0.1    # CUDA 12.x는 cray-mpich/9.0.1과 호환
+module load cuda/12.8
+module swap cray-libsci cray-libsci/25.09.0
+module load cray-pmi/6.1.16
+module load craype-accel-nvidia90
+module load lammps/30Sep2026
+
+NTHREADS=6
+NGPUS_NODE=4
+NPROCS=$((SLURM_NNODES*SLURM_NTASKS_PER_NODE))
+OPTS="--mpi=cray_shasta -N $SLURM_NNODES -n $NPROCS -c $NTHREADS --distribution=block:block --cpu-bind=cores "
+
+set -x
+export MPICH_GPU_SUPPORT_ENABLED=1
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+export OMP_NUM_THREADS=$NTHREADS
+export OMP_PROC_BIND=spread
+export OMP_PLACES=threads
+
+# 2. 실행 (MPS 래퍼 사용)
+srun $OPTS ./wrap_mps.sh lmp -sf gpu -pk gpu $NGPUS_NODE omp $NTHREADS \
+  -var x 4 -var y 4 -var z 4 -in ./in.rhodo.scaled
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --time=00:10:00
@@ -316,6 +399,8 @@ export OMP_PLACES=threads
 srun $OPTS ./wrap_mps.sh $LAMMPS_DIR/bin/lmp -sf gpu -pk gpu $NGPUS_NODE omp $NTHREADS \
   -var x 4 -var y 4 -var z 4 -in ./in.rhodo.scaled
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch lammps_gpu.sh
@@ -329,6 +414,48 @@ KOKKOS는 GPU당 MPI rank를 1개 배치하므로 MPS가 필요 없습니다.
 
 4노드 × 노드당 GPU 4개, GPU당 1 MPI rank, rank당 1 thread로 실행하는 예제입니다. (4 Nodes, 4 GPUs/N, 1 Procs/G, 1 Thrds/P)
 
+{% tabs %}
+{% tab title="시스템 설치 모듈 사용" %}
+```bash
+#!/bin/bash
+#SBATCH --time=00:10:00
+#SBATCH --partition=normal
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=4
+#SBATCH --gres=gpu:4
+#SBATCH --comment="field=misc;appl=misc"
+#SBATCH --exclusive
+
+# 1. 환경 설정 (시스템 설치 모듈 사용)
+module purge
+module load PrgEnv-nvidia
+module load craype-arm-grace
+module swap nvidia/26.3 nvidia/25.3
+module swap cray-mpich/9.1.0 cray-mpich/9.0.1
+module load cuda/12.8
+module swap cray-libsci cray-libsci/25.09.0
+module load cray-pmi/6.1.16
+module load craype-accel-nvidia90
+module load lammps/30Sep2026
+
+NGPUS_NODE=4
+NPROCS=$((SLURM_NNODES*SLURM_NTASKS_PER_NODE))
+OPTS="--mpi=cray_shasta -n $NPROCS --cpu-bind=cores "
+
+export MPICH_GPU_SUPPORT_ENABLED=1
+export FI_CXI_DISABLE_HOST_REGISTER=1
+export FI_MR_CACHE_MONITOR=kdreg2
+export FI_CXI_RX_MATCH_MODE=hybrid
+export OMP_NUM_THREADS=1
+
+# 2. 실행
+srun $OPTS lmp -k on g $NGPUS_NODE t $OMP_NUM_THREADS -sf kk \
+  -pk kokkos newton on neigh half comm device \
+  -var x 4 -var y 4 -var z 4 -in ./in.rhodo.scaled
+```
+{% endtab %}
+
+{% tab title="직접 설치한 경우" %}
 ```bash
 #!/bin/bash
 #SBATCH --time=00:10:00
@@ -369,6 +496,8 @@ srun $OPTS $LAMMPS_DIR/bin/lmp -k on g $NGPUS_NODE t $OMP_NUM_THREADS -sf kk \
   -pk kokkos newton on neigh half comm device \
   -var x 4 -var y 4 -var z 4 -in ./in.rhodo.scaled
 ```
+{% endtab %}
+{% endtabs %}
 
 ```bash
 $ sbatch lammps_kokkos.sh
