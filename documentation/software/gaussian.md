@@ -90,7 +90,6 @@ export OMP_NUM_THREADS=256
 export FI_CXI_RX_MATCH_MODE=hybrid
 export FI_MR_CACHE_MONITOR=kdreg2
 
-#nodelist 변수를 수정하지 마세요.
 nodelist=$(scontrol show hostnames $SLURM_JOB_NODELIST \
         | sed 's/$/-hsn0/' | xargs -n1 getent hosts | awk '{print $1}' | paste -sd,)
 
