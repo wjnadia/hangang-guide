@@ -90,13 +90,13 @@ export OMP_NUM_THREADS=256
 export FI_CXI_RX_MATCH_MODE=hybrid
 export FI_MR_CACHE_MONITOR=kdreg2
 
-#nodes 변수를 수정하지 마세요.
-nodes=$(scontrol show hostnames $SLURM_JOB_NODELIST \
+#nodelist 변수를 수정하지 마세요.
+nodelist=$(scontrol show hostnames $SLURM_JOB_NODELIST \
         | sed 's/$/-hsn0/' | xargs -n1 getent hosts | awk '{print $1}' | paste -sd,)
 
 export GAUSS_CDEF="0-$((SLURM_CPUS_PER_TASK-1))"
 export GAUSS_MDEF="메모리 설정값"
-export GAUSS_WDEF=${nodes}
+export GAUSS_WDEF=${nodelist}
 export GAUSS_SCRDIR="/scratch/${USER}/작업디렉토리"
 export GAUSS_LFLAGS='-opt "Tsnet.Node.lindarsharg: ssh"'
 mkdir -p $GAUSS_SCRDIR
