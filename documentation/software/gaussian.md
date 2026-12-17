@@ -114,7 +114,6 @@ exit $RC
   * 이 때 GAUSS\_PDEF 또는 %NProcShared의 옵션의 값이 hangang 계산노드 256코어가 장착되어져 있기 때문에 계산노드에 맞게 기입하여야 안정적인 계산 성능이 발휘됩니다.
 * 작업 제출은 스크래치 디렉토리에서만 가능합니다.
 * linda 작업시 --exclusive 옵션을 사용해야 합니다.
-* linda 작업시 변수 nodes의 부분을 변경하지 마세요.&#x20;
 * linda 작업시 GAUSS\_CDEF를 권장합니다.
 * 사용자별 스크래치 디렉토리는 /scratch/${USER}입니다.
 * 가우시안 입력 파일을 PC에서 작성 후 FTP로 전송한다면, 반드시 ascii mode로 전송해야만 합니다.
